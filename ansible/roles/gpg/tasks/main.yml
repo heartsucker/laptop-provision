@@ -1,0 +1,29 @@
+---
+- name: install gpg apt-packages
+  apt:
+    pkg: '{{ item }}'
+    state: latest
+    update_cache: yes
+    cache_valid_time: '{{ package_cache_timeout }}'
+  with_items:
+    - gnupg
+    - gnupg2
+
+- name: create ~/.gnupg
+  file:
+    path: /home/heartsucker/.gnupg
+    owner: heartsucker
+    group: heartsucker
+    mode: '0700'
+    state: directory
+
+- name: create ~/.gnupg
+  copy:
+    src: gpg.conf
+    dest: /home/heartsucker/.gnupg/gpg.conf
+    owner: heartsucker
+    group: heartsucker
+    mode: '0600'
+
+# TODO get hkps cert, verify
+# TODO systemd for gpg-agents

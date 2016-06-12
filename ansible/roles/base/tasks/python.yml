@@ -1,0 +1,32 @@
+---
+- name: install python apt-packages
+  apt:
+    pkg: '{{ item }}'
+    state: latest
+    update_cache: yes
+    cache_valid_time: '{{ package_cache_timeout }}'
+  with_items:
+    - build-essential
+    - python
+    - python3
+    - python-dev
+    - python3-dev
+    - python-pip
+    - python3-pip
+    - libffi-dev
+    - libssl-dev
+
+- name: update pip
+  pip:
+    name: pip
+    state: latest
+
+- name: install pip packages
+  pip:
+    name: '{{ item }}'
+    state: latest
+    executable: pip
+  with_items:
+    - requests[security]
+    - diceware  # requires sudo
+    - virtualenv

@@ -1,0 +1,8 @@
+# ansible
+*.retry
+
+.vagrant/
+
+# misc
+*.swp
+

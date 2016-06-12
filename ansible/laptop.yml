@@ -1,0 +1,10 @@
+---
+- name: provision laptop
+  hosts: laptop
+  gather_facts: yes
+  roles:
+    - base
+    - tor
+    - gpg
+    - git
+    - home

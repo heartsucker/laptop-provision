@@ -1,0 +1,6 @@
+---
+- name: remove old apt packages
+  # using bash so stupid ansible will shutup and not say "lol use the apt module" WHEN IT CAN'T JUST DO A DAMN AUTOREMOVE
+  shell: /bin/bash -c 'apt-get autoremove -y -f'
+  register: apt_autoremove_result
+  changed_when: "{{ '0 to remove' not in apt_autoremove_result.stdout }}"

@@ -1,0 +1,6 @@
+---
+- include: clean-packages.yml
+
+- include: basic-tools.yml
+
+- include: python.yml
