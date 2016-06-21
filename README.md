@@ -28,3 +28,6 @@ Stuff to do before running `ansible`.
 - Configure
   - `beet` config for organizing everything
   - `git-completion.bash`
+  - Gnome `gpg` hijacking
+    - disable `/etc/xdg/autostart/gnome-keyring-gpg.desktop`
+    - disable `/etc/xdg/autostart/gnome-keyring-ssh.desktop`
