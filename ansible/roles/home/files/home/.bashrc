@@ -4,6 +4,13 @@ case $- in
       *) return;;
 esac
 
+###### VARS ######
+export VISUAL=i'vim'
+export EDITOR="$VISUAL"
+
+
+###### BASE STUFF #####
+
 HISTCONTROL=ignoreboth
 shopt -s histappend
 HISTSIZE=1000
