@@ -1,6 +1,10 @@
 ---
+- include: apt-repos.yml
+
 - include: clean-packages.yml
 
 - include: basic-tools.yml
+
+- include: programs.yml
 
 - include: python.yml

@@ -4,6 +4,8 @@
   gather_facts: yes
   roles:
     - base
+    - drivers
+    - xmonad
     - tor
     - gpg
     - git

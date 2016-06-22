@@ -1,20 +1,4 @@
 ---
-- name: copy ~/.gitconfig/config
-  file:
-    path: /home/heartsucker/.gitconfig
-    owner: heartsucker
-    group: heartsucker
-    mode: '0700'
-    state: directory
-
-- name: copy ~/.gitconfig
-  copy:
-    src: gitconfig
-    dest: /home/heartsucker/.gitconfig
-    owner: heartsucker
-    group: heartsucker
-    mode: '0600'
-
 - name: make code directory
   file:
     path: /home/heartsucker/code/

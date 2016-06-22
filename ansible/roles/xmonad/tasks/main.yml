@@ -1,0 +1,11 @@
+---
+- name: install xmonad packages
+  apt:
+    package: '{{ item }}'
+    state: latest
+    update_cache: yes
+    cache_valid_time: '{{ package_cache_timeout }}'
+  with_items:
+    - xmonad
+    - libghc-xmonad-dev
+    - libghc-xmonad-contrib-dev
