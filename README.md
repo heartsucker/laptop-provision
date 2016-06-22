@@ -18,8 +18,7 @@ Stuff to do before running `ansible`.
   - `ffmpg`
   - `beet` python thing
   - `Tor Browser`
-  - `Firefox` / `IceDove`
-  - `keepass` / `keepass2`
+  - `Firefox`
   - `Atom`
   - `flux`
   - `PyCharm` / `IntelliJ`
@@ -31,3 +30,6 @@ Stuff to do before running `ansible`.
   - Gnome `gpg` hijacking
     - disable `/etc/xdg/autostart/gnome-keyring-gpg.desktop`
     - disable `/etc/xdg/autostart/gnome-keyring-ssh.desktop`
+
+## License
+This is licenced under a [Creative Commons Attribution-NonCommerical-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license.
