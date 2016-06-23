@@ -26,5 +26,4 @@
   with_items:
     - deb.torproject.org-keyring
     - tor
-
-# TODO configure
+    - torbrowser-launcher
