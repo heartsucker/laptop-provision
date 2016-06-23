@@ -11,25 +11,14 @@ Stuff to do before running `ansible`.
 - Install
   - `VirtualBox`
   - `vagrant`
-  - `lynx`
-  - `ddate`
   - `sbt` / `scala` / `java8`
-  - `torsocks`
-  - `ffmpg`
   - `beet` python thing
-  - `Tor Browser`
-  - `Firefox`
-  - `Atom`
   - `flux`
-  - `PyCharm` / `IntelliJ`
-  - `vlc`
   - irc client
 - Configure
   - `beet` config for organizing everything
   - `git-completion.bash`
-  - Gnome `gpg` hijacking
-    - disable `/etc/xdg/autostart/gnome-keyring-gpg.desktop`
-    - disable `/etc/xdg/autostart/gnome-keyring-ssh.desktop`
+  - `git` branch in `PS1`
 
 ## License
 This is licenced under a [Creative Commons Attribution-NonCommerical-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license.
