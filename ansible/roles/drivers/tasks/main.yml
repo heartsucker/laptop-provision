@@ -7,4 +7,4 @@
       cache_valid_time: '{{ package_cache_timeout }}'
     with_items:
       - firmware-lwlwifi
-      # TODO realtek driver
+      - firmware-realtek 
