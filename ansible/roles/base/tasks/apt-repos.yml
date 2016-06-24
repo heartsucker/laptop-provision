@@ -1,21 +1,14 @@
 ---
-- name: get current apt-mirror
-  shell: >
-    egrep '\s?deb\shttp://(.*)\sjessie\s' /etc/apt/sources.list | \
-    head -n 1 | \
-    sed -e 's,\(.*http://\)\([^\/]*\)\(/.*\),\2,'
-  changed_when: falseo
-  register: current_apt_mirror
-
-- name: add non-free and contrib repos
+- name: add extra official apt repos
   apt_repository:
-    repo: 'deb http://{{ current_apt_mirror  }}/debian jessie {{ item }}'
+    repo: 'deb http://ftp.debian.org/debian {{ item }}'
     state: present
     update_cache: no
   register: apt_repo_add_result
   with_items:
-    - non-free
-    - contrib
+    - jessie non-free
+    - jessie contrib
+    - jessie-backports main
 
 - name: update apt
   apt:

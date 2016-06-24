@@ -1,4 +1,4 @@
-# If not running interactively, don't do anything
+ # If not running interactively, don't do anything
 case $- in
     *i*) ;;
       *) return;;
@@ -77,3 +77,9 @@ if ! shopt -oq posix; then
     . /etc/bash_completion
   fi
 fi
+
+parse_git_branch() {
+  git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/ (\1)/'
+}
+
+export PS1="\u@\h:\w\$(parse_git_branch)\$ "

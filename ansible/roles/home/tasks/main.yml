@@ -7,4 +7,3 @@
     group: heartsucker
     mode: '0600'
     directory_mode: '0700'
-    recursive: yes

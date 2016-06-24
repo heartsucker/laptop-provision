@@ -19,6 +19,7 @@ Stuff to do before running `ansible`.
   - `beet` config for organizing everything
   - `git-completion.bash`
   - `git` branch in `PS1`
+  - `apt` using `tor` and `https`
 
 ## License
 This is licenced under a [Creative Commons Attribution-NonCommerical-ShareAlike 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) license.

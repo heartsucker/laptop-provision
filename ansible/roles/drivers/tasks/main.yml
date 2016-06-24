@@ -1,10 +1,10 @@
 ---
 - name: install drivers for schenker laptop
-    apt:
-      package: '{{ item }}'
-      state: latest
-      update_cache: yes
-      cache_valid_time: '{{ package_cache_timeout }}'
-    with_items:
-      - firmware-lwlwifi
-      - firmware-realtek 
+  apt:
+    package: '{{ item }}'
+    state: latest
+    update_cache: yes
+    cache_valid_time: '{{ package_cache_timeout }}'
+  with_items:
+    - firmware-iwlwifi
+    - firmware-realtek
