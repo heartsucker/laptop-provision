@@ -8,5 +8,5 @@
     - xmonad
     - tor
     - gpg
-    - git
+    #- git
     - home

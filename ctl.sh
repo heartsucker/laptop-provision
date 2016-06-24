@@ -31,7 +31,7 @@ cd "$script_dir"
 action-deploy() {
   # HELPDOC: deploy configuration to local laptop
   cd "$script_dir/ansible"
-  ansible-playbook --connection local --ask-become-pass -i ansible-inventory laptop.yml
+  ansible-playbook --connection local --extra-vars 'env=laptop' --ask-become-pass -i ansible-inventory laptop.yml
 }
 
 action-help() {

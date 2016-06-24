@@ -8,6 +8,7 @@ Stuff to do before running `ansible`.
 - Add SSH key to github
 
 ## TODO
+- Rewrite it in `bash` because ironically, half of the stuff in here is needed just to install `ansible` to run this in the first place
 - Install
   - `VirtualBox`
   - `vagrant`
