@@ -101,12 +101,12 @@ chmod 0600                    /home/heartsucker/.gnupg/gpg.conf
 chown heartsucker:heartsucker /home/heartsucker/.gnupg/gpg.conf
 
 # tor
-gpg2 --recv-key A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89
+gpg2 --keyserver pool.sks-keyservers.net --recv-key A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89
 gpg2 --export A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89 | apt-key add -
 
 apt-get install -y deb.torproject.org-keyring \
 	           tor \
-                   torbrowswer-launcher
+                   torbrowser-launcher
 
 # virtualbox
 apt-get install linux-headers-$(uname -r|sed 's,[^-]*-[^-]*-,,') \
