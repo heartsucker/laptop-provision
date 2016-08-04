@@ -1,2 +1,0 @@
-[laptop]
-local-host ansible_connection=local

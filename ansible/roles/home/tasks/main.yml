@@ -1,9 +1,0 @@
----
-- name: recursively copy files into home
-  copy:
-    src: home/
-    dest: /home/heartsucker/
-    owner: heartsucker
-    group: heartsucker
-    mode: '0600'
-    directory_mode: '0700'

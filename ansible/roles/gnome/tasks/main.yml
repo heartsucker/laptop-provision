@@ -1,8 +1,0 @@
----
-- name: disable gnome keyring hijacking
-  file:
-    path: '/etc/xdg/autostart/{{ item }}'
-    state: absent
-  with_items:
-    - gnome-keyring-gpg.desktop
-    - gnome-keyring-ssh.desktop
