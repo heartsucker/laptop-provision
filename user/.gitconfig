@@ -1,0 +1,33 @@
+[user]
+    name = heartsucker
+    email = heartsucker@autistici.org
+
+[core]
+    editor = vim
+    excludesfile = ~/.gitignore
+
+[alias]
+    lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) %C(bold cyan)(%ar)%C(reset) %C(bold yellow)%d%C(reset) %s %C(dim white)- %an%Creset' --all
+	commitutc = !git commit --date=\"$(date --utc +%Y-%m-%dT%H:%M:%S%z)\"
+    yeet = !git commitutc -a --amend --no-edit && git push -f
+
+[pull]
+    rebase = true
+
+[push]
+    default = simple
+	autoSetupRemote = true
+
+[rebase]
+    autostash = true
+
+[commit]
+    gpgSign = false
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[init]
+	defaultBranch = main

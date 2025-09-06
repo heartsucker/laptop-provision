@@ -1,0 +1,8 @@
+# vim
+*.swp
+*.swo
+
+# jetbrains / intellij / pycharm
+.idea
+*.iml
+.idea_modules
