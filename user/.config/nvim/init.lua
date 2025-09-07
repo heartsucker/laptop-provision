@@ -1,0 +1,7 @@
+require("options")
+require("keymaps")
+require("plugins.lazy")
+require("plugins.lualine")
+require("plugins.telescope")
+require("plugins.keymaps")
+require("plugins.options")
