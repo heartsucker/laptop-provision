@@ -33,6 +33,15 @@ vim.opt.signcolumn = "yes" -- always show the sign column, to avoid text shiftin
 
 vim.opt.updatetime = 50 -- Time in milliseconds to wait before triggering the plugin events after a change
 
+-- workbreaks formatting
+vim.api.nvim_create_autocmd({"BufNewFile", "BufRead"}, {
+  pattern = {"*.txt", "*.md", "*.html", "*.tex"},
+  callback = function()
+    vim.opt.lbr = true
+  end
+})
+
+-- javascript formatting
 vim.api.nvim_create_autocmd({"BufNewFile", "BufRead"}, {
   pattern = {"*.js", "*.html", "*.css", "*.lua"},
   callback = function()
@@ -40,8 +49,9 @@ vim.api.nvim_create_autocmd({"BufNewFile", "BufRead"}, {
     vim.opt.softtabstop = 2
     vim.opt.shiftwidth = 2
   end
-}) -- javascript formatting
+})
 
+-- return to last edit position when opening files
 vim.api.nvim_create_autocmd("BufReadPost", {
     pattern = "*",
     callback = function()
@@ -49,8 +59,9 @@ vim.api.nvim_create_autocmd("BufReadPost", {
         vim.cmd("normal! g`\"")
       end
     end
-}) -- return to last edit position when opening files
+})
 
+-- highlight yanked text using the 'IncSearch' highlight group for 40ms
 -- local HighlightYank = vim.api.nvim_create_augroup('HighlightYank', {})
 -- vim.api.nvim_create_autocmd('TextYankPost', {
 --     group = HighlightYank,
@@ -61,7 +72,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 --             timeout = 40,
 --         })
 --     end,
--- }) -- highlight yanked text using the 'IncSearch' highlight group for 40ms
+-- })
 
 local CleanOnSave = vim.api.nvim_create_augroup('CleanOnSave', {})
 vim.api.nvim_create_autocmd({"BufWritePre"}, {
