@@ -1,0 +1,20 @@
+---
+apt_cache_valid_time: 3600
+apt_keyring_dir: /usr/share/keyrings
+docker_key_path: '{{ apt_keyring_dir }}/docker.gpg'
+
+ssh_user: vagrant
+
+aleph_domain: hunter.ddosecrets.com
+etc_aleph_dir: /etc/aleph
+
+swarm_stacks_directory: /root/stacks
+swarm_files_directory: /root/files
+swarm_stacks:
+  - traefik
+  - elasticsearch
+  - aleph
+  - keycloak
+
+keycloak_admin_username: admin
+keycloak_domain: login.ddosecrets.com

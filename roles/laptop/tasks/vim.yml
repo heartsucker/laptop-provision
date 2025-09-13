@@ -1,0 +1,21 @@
+---
+- name: Install base packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      # editors
+      - vim
+      - neovim
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+
+- name: Sync neovim configs
+  ansible.posix.synchronize:
+    src: home/.config/nvim/
+    dest: ~/.config/nvim
+    delete: true
+  register: neovim_configs_sync
+
+- name: Install Lazy and plugins
+  ansible.builtin.shell: "nvim +'Lazy' +'qa!'"
+  when: neovim_configs_sync.changed

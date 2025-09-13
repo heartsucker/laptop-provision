@@ -107,26 +107,28 @@ if ! shopt -oq posix; then
 fi
 
 # add cargo binaries to the path
-. "$HOME/.cargo/env"
+if [ -d "$HOME/.cargo/bin" ]; then
+  export PATH="$HOME/.cargo/bin:$PATH"
+fi
 
 if [ -d "$HOME/.local/bin" ]; then
   export PATH="$HOME/.local/bin:$PATH"
 fi
 
+if [[ -d "$HOME/go/bin" ]]; then
+    export PATH="$HOME/go/bin:$PATH"
+fi
+
+if [[ -d /usr/local/go/bin ]]; then
+    export PATH="$PATH:/usr/local/go/bin"
+fi
+
 export VAGRANT_DEFAULT_PROVIDER=libvirt
 export PATH=$PATH:/var/lib/flatpak/exports/bin
 
-if true; then
+function pitch-env() {
     if command direnv &> /dev/null; then
         eval "$(direnv hook bash)"
-    fi
-
-    if [[ -d /usr/local/go/bin ]]; then 
-        export PATH="$PATH:/usr/local/go/bin"
-    fi
-
-    if [[ -d "$HOME/go/bin" ]]; then 
-        export PATH="$PATH:$HOME/go/bin"
     fi
 
     if [[ -d "$HOME/.asdf/shims" ]]; then
@@ -140,4 +142,4 @@ if true; then
             alias assume='source $(asdf which assume)'
         fi
     fi
-fi
+}

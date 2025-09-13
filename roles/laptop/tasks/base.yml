@@ -1,0 +1,24 @@
+---
+- name: Update apt cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true 
+
+- name: Install base packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      # cli tools
+      - curl
+      - git
+      - gpg
+      - jq
+      - rsync
+      - rustup
+      # gui tools
+      - keepassxc-minimal
+      # system tools
+      - unattended-upgrades
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true 

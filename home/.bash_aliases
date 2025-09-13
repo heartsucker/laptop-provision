@@ -11,8 +11,23 @@ alias c='cargo'
 alias v='nvim'
 alias tf='terraform'
 
-alias docker-kill='docker rm -f $(docker ps -aq)'
+function docker-kill() {
+    containers=$(docker ps -qa)
+    if [[ -n "$containers" ]]; then
+        docker rm -f "$containers"
+    else
+        echo 'No containers to kill'
+    fi
+}
 
+function podman-kill() {
+    containers=$(podman ps -qa)
+    if [[ -n "$containers" ]]; then
+        podman rm -f "$containers"
+    else
+        echo 'No containers to kill'
+    fi
+}
 
 cssh() {
     ssh -i ~/.ssh/corvint_digital_ocean_rsa "root@${1:?'missing host'}"

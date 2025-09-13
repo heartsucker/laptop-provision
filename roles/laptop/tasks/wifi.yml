@@ -1,0 +1,22 @@
+---
+# requires non-free-firmware deb repo
+- name: Install wifi firmware
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - firmware-iwlwifi
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  register: wifi_firmware_installed
+
+- name: Temporarily remove wifi firmware
+  community.general.modprobe:
+    name: iwlwifi
+    state: absent
+  when: wifi_firmware_installed.changed
+
+- name: Temporarily remove wifi firmware
+  community.general.modprobe:
+    name: iwlwifi
+    state: present
+  when: wifi_firmware_installed.changed
