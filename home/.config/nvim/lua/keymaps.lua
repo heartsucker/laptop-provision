@@ -3,7 +3,7 @@ vim.g.mapleader = " "
 
 -- save, quit
 vim.keymap.set("n", "<leader>w", ":w<cr>")
-vim.keymap.set("n", "<leader>c", ":q<cr>")
+vim.keymap.set("n", "<leader>q", ":qa<cr>")
 
 -- unhighlight
 vim.keymap.set("n", "<leader>h", ":noh<cr>")

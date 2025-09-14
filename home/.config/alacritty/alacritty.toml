@@ -1,2 +1,17 @@
 [scrolling]
 history = 100000
+
+[[keyboard.bindings]]
+mods = "Control | Shift"
+key = "N"
+action = "CreateNewWindow"
+
+[[keyboard.bindings]]
+mods = "Control | Shift"
+key = "C"
+action = "CopySelection"
+
+[[keyboard.bindings]]
+mods = "Control | Shift"
+key = "V"
+action = "PasteSelection"

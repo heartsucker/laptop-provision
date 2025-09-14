@@ -1,14 +1,17 @@
--- Install lazylazy
+-- bootstrap
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
-  vim.fn.system({
-    "git",
-    "clone",
-    "--filter=blob:none",
-    "https://github.com/folke/lazy.nvim.git",
-    "--branch=stable",
-    lazypath,
-  })
+if not (vim.uv or vim.loop).fs_stat(lazypath) then
+  local lazyrepo = "https://github.com/folke/lazy.nvim.git"
+  local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
+  if vim.v.shell_error ~= 0 then
+    vim.api.nvim_echo({
+      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
+      { out, "WarningMsg" },
+      { "\nPress any key to exit..." },
+    }, true, {})
+    vim.fn.getchar()
+    os.exit(1)
+  end
 end
 vim.opt.rtp:prepend(lazypath)
 
@@ -21,7 +24,7 @@ require('lazy').setup({
     "lewis6991/gitsigns.nvim",
     config = function()
       require('gitsigns').setup()
-    end
+    end,
   },
 
   -- picker for 𝑨𝕃𝚻 Font Characters, Symbols Σ, Nerd Font Icons  & Emojis ✨
@@ -29,14 +32,7 @@ require('lazy').setup({
     "ziontee113/icon-picker.nvim",
     config = function()
       require("icon-picker").setup({ disable_legacy_commands = true })
-    end
-  },
-
-  {
-    "iamcco/markdown-preview.nvim",
-    cmd = { "MarkdownPreviewToggle" },
-    ft = { "markdown" },
-    build = function() vim.fn["mkdp#util#install"]() end,
+    end,
   },
 
   -- file explorer
@@ -48,16 +44,16 @@ require('lazy').setup({
       "nvim-tree/nvim-web-devicons",
     },
     config = function()
-        require("nvim-tree").setup {
-          sort = { sorter = "case_sensitive" },
-          view = {
-            width = 30,
-            adaptive_size = true,
-          },
-          renderer = { group_empty = true },
-          filters = { dotfiles = false },
-        }
-      end,
+      require("nvim-tree").setup {
+        sort = { sorter = "case_sensitive" },
+        view = {
+          width = 30,
+          adaptive_size = true,
+        },
+        renderer = { group_empty = true },
+        filters = { dotfiles = false },
+      }
+    end,
   },
 
   -- surround things with parentheses, brackets, XML tags, etc.
@@ -74,19 +70,19 @@ require('lazy').setup({
         log_level = "error",
         auto_session_suppress_dirs = { "~/", "~/Downloads" },
       }
-    end
+    end,
   },
 
-  -- previewing native LSP's goto definition, type definition, implementation, declaration and references calls in floating windows
-  {
-    'rmagatti/goto-preview',
-    config = function() require('goto-preview').setup {} end
-  },
+--  -- previewing native LSP's goto definition, type definition, implementation, declaration and references calls in floating windows
+--  {
+--    'rmagatti/goto-preview',
+--    config = function() require('goto-preview').setup {} end,
+--  },
 
   -- automatically pair delimiters
   {
     "windwp/nvim-autopairs",
-      config = function() require("nvim-autopairs").setup {} end
+     config = function() require("nvim-autopairs").setup {} end,
   },
 
   -- toggle comments
@@ -101,7 +97,10 @@ require('lazy').setup({
   },
 
   -- buffer tab styling
-  { 'akinsho/bufferline.nvim', dependencies = 'nvim-tree/nvim-web-devicons' },
+  {
+    'akinsho/bufferline.nvim',
+    dependencies = 'nvim-tree/nvim-web-devicons',
+  },
 
   { -- LSP Configuration & Plugins
     'neovim/nvim-lspconfig',
@@ -115,19 +114,27 @@ require('lazy').setup({
     }
   },
 
-  { -- Autocompletion
-    'hrsh7th/nvim-cmp',
-    dependencies = {
-      'hrsh7th/cmp-nvim-lsp',
-      'L3MON4D3/LuaSnip',
-      'saadparwaiz1/cmp_luasnip',
-    },
+-- TODO needs LSP?
+--  { -- Autocompletion
+--    'hrsh7th/nvim-cmp',
+--    dependencies = {
+--      'hrsh7th/cmp-nvim-lsp',
+--      'L3MON4D3/LuaSnip',
+--      'saadparwaiz1/cmp_luasnip',
+--    },
+--  },
+--
+   -- Fancier statusline
+  {
+    'nvim-lualine/lualine.nvim',
+     dependencies = { 'nvim-tree/nvim-web-devicons' },
   },
 
-   -- Fancier statusline
-  { 'nvim-lualine/lualine.nvim' },
-
   -- Fuzzy Finder (files, lsp, etc)
-  { 'nvim-telescope/telescope.nvim', branch = '0.1.x', dependencies = { 'nvim-lua/plenary.nvim' } },
+  {
+    'nvim-telescope/telescope.nvim',
+    branch = '0.1.x',
+    dependencies = { 'nvim-lua/plenary.nvim' },
+  },
   { 'nvim-telescope/telescope-symbols.nvim' },
 })

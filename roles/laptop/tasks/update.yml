@@ -1,0 +1,9 @@
+---
+- name: Update all apt packages
+  ansible.builtin.apt:
+    name: '*'
+    state: latest
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install

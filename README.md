@@ -50,26 +50,37 @@ apt install -y podman podman-compose
 
 In "Default Applications", set the Terminal to Alacritty
 
+### Firefox
+
+Extensions:
+
+- uBlock Origin
+- NoScript
+- FF MultiAccount Containers
+- HTTPS Everywhere
+- Privacy Badger
+- Snowflake (Tor)
+
 ### Etc.
 
 - pbcopy/pbpaste equivalents
 - missing sys tray / panel for audio
 - stuck mute button
 - double wifi icon?
-- figure out unicode/emoji font problem (nvim/noice, lsd)
+- figure out unicode/emoji font problem (nvim, lsd)
 - wallpaper
     - xfce
     - awesome
 - Configure unattended upgrades
-- Set up per-dir git/ssh rules
+- Set up per-dir git rules
+- Set up per-dir ssh rules
 - Check GPG config is modern/secure
 - `lsd` over `ls`
-- fzf: set up for tab completion
 - NeoVim
+  - `treesitter`
   - setup default tab sizes
   - `nvim-config-local`
-  - `treesitter`
   - set up LSP
   - add greeter
-  - look up plugin `noice`
+  - add plugin `noice`
 - Look at `helix` to replace `neovim`

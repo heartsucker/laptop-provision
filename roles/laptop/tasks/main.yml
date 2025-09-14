@@ -1,5 +1,6 @@
 ---
 - import_tasks: base.yml
+
 - import_tasks: wifi.yml
 - import_tasks: fish.yml
 - import_tasks: term.yml
@@ -8,3 +9,5 @@
 - import_tasks: rust.yml
 - import_tasks: awesome.yml
 - import_tasks: redshift.yml
+
+- import_tasks: update.yml

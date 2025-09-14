@@ -15,7 +15,6 @@
     src: home/.config/nvim/
     dest: ~/.config/nvim
     delete: true
-  register: neovim_configs_sync
   tags:
     - config
 
@@ -25,11 +24,5 @@
     dest: "~/{{ item }}"
   loop:
     - .vimrc
-  tags:
-    - config
-
-- name: Install Lazy and plugins
-  ansible.builtin.shell: "nvim +'Lazy' +'qa!'"
-  when: neovim_configs_sync.changed
   tags:
     - config

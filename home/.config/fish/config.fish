@@ -9,6 +9,6 @@ set extra_dirs \
 
 for dir in $extra_dirs
     if test -d $dir
-        fish_add_path $dir
+        fish_add_path -g $dir
     end
 end

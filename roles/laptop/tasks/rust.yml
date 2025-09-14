@@ -41,12 +41,37 @@
   tags:
     - install
 
-# TODO force install/link by using any cargo command
+- name: Check for nightly toolchain
+  ansible.builtin.shell: |
+    if rustup toolchain list | egrep -q '^nightly-'; then
+      exit 0
+    else
+      exit 100
+    fi
+  failed_when: false
+  changed_when: false
+  register: rust_nightly_toolchain_check
+  tags:
+    - install
+
+- name: Install nightly toolchain
+  ansible.builtin.shell: rustup install nightly
+  when: rust_nightly_toolchain_check.rc == 100
+  tags:
+    - install
+
+- name: Update all toolchains
+  ansible.builtin.shell: rustup update
+  tags:
+    - install
+
+# TODO force initial/link of binaries by executing any cargo command (e.g., 'cargo search left-pad')
 
 - name: Install rust CLI tools
   community.general.cargo:
     name: '{{ item.name }}'
     features: '{{ item.features | default([]) }}'
+    state: latest
   loop:
     - name: ripgrep
       features: [pcre2]

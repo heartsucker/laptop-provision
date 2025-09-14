@@ -3,8 +3,8 @@
 " soft wrap line at words
 " :set formatoptions=l lbr
 "
-" hard wrap lines 
-" :set textwidth=100 wrap 
+" hard wrap lines
+" :set textwidth=100 wrap
 "
 " Download lang lists from:
 " http://ftp.vim.org/vim/runtime/spell/
@@ -44,19 +44,6 @@ autocmd FileType markdown :setlocal spell formatoptions=l lbr
 
 " save with sudo
 cmap w!! w !sudo tee > /dev/null %
-
-" BEGIN VUNDLE STUFF
-set nocompatible              " be iMproved, required
-filetype off                  " required
-set rtp+=~/.vim/bundle/Vundle.vim " set the runtime path to include Vundle and initialize
-call vundle#begin()
-" let Vundle manage Vundle, required
-Plugin 'VundleVim/Vundle.vim'
-Plugin 'rust-lang/rust.vim'
-Plugin 'cespare/vim-toml'
-Plugin 'evanleck/vim-svelte'
-call vundle#end()
-" END VUNDLE STUFF
 
 " TODO show all whitespace
 syntax on

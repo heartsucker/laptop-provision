@@ -1,4 +1,4 @@
-# bashishms
+# bashisms
 abbr --add !! --position anywhere --function __last_command
 abbr --add !!! --position anywhere --function __last_argument
 
@@ -7,6 +7,9 @@ function multicd
     echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)
 end
 abbr --add dotdot --regex '^\.\.+$' --function multicd
+
+# ls
+abbr --add --position command ls -- 'ls -lhA'
 
 # git
 abbr --add --position command gs -- 'git status'
