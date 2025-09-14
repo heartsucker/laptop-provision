@@ -1,0 +1,18 @@
+---
+- name: Install Alacritty packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - alacritty
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
+
+- name: Sync Alacritty configs
+  ansible.posix.synchronize:
+    src: home/.config/alacritty/
+    dest: ~/.config/alacritty
+    delete: true
+  tags:
+    - config

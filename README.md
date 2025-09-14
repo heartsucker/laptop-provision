@@ -48,6 +48,10 @@ Exec=nm-applet --indicator
 apt install -y podman podman-compose
 ```
 
+In "Default Applications", set the Terminal to Alacritty
+
+### Etc.
+
 - pbcopy/pbpaste equivalents
 - missing sys tray / panel for audio
 - stuck mute button
@@ -59,8 +63,6 @@ apt install -y podman podman-compose
 - Configure unattended upgrades
 - Set up per-dir git/ssh rules
 - Check GPG config is modern/secure
-- Swap `bash` for `fish`
-- Swap `xterm` for `alacritty`
 - `lsd` over `ls`
 - fzf: set up for tab completion
 - NeoVim

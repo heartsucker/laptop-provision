@@ -17,14 +17,26 @@
   tags:
     - config
 
+- name: Set fish shell path
+  ansible.builtin.set_fact:
+    fish_shell_path: /usr/bin/fish
+  tags:
+    - config
+
+- name: Ensure shell in /etc/shells
+  ansible.builtin.shell: grep -q '^{{ fish_shell_path }}$' /etc/shells
+  changed_when: false
+  tags:
+    - config
+
 - name: Ensure user in /etc/passwd
-  ansible.builtin.shell: egrep -q '^{{ username }}:' /etc/passwd
+  ansible.builtin.shell: grep -q '^{{ username }}:' /etc/passwd
   changed_when: false
   tags:
     - config
 
 - name: Check user's shell
-  ansible.builtin.shell: egrep -q '^{{ username }}:.*:/usr/bin/fish$' /etc/passwd
+  ansible.builtin.shell: grep -q '^{{ username }}:.*:{{ fish_shell_path }}$' /etc/passwd
   changed_when: false
   failed_when: false
   register: user_shell_check
@@ -33,7 +45,7 @@
 
 # not using `user` module to avoid creating the user
 - name: Set user's shell
-  ansible.builtin.shell: chsh {{ username }} --shell /usr/bin/fish
+  ansible.builtin.shell: chsh {{ username }} --shell {{ fish_shell_path }}
   become: true
   when: user_shell_check.rc != 0
   tags:

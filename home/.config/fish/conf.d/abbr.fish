@@ -1,3 +1,7 @@
+# bashishms
+abbr --add !! --position anywhere --function __last_command
+abbr --add !!! --position anywhere --function __last_argument
+
 # use `..` for `cd ../` and `...` for `cd ...` etc.
 function multicd
     echo cd (string repeat -n (math (string length -- $argv[1]) - 1) ../)

@@ -10,7 +10,7 @@
   tags:
     - install
 
-- name: Sync neovim configs
+- name: Sync Neovim configs
   ansible.posix.synchronize:
     src: home/.config/nvim/
     dest: ~/.config/nvim
