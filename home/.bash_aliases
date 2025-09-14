@@ -1,16 +1,3 @@
-alias gs='git status'
-alias glg='git lg'
-alias gd='git diff'
-alias gds='git diff --staged'
-alias gg='git rev-list --all | xargs git grep -E'
-
-alias my-ip='dig +short myip.opendns.com @resolver1.opendns.com'
-
-alias dc='docker compose'
-alias c='cargo'
-alias v='nvim'
-alias tf='terraform'
-
 function docker-kill() {
     containers=$(docker ps -qa)
     if [[ -n "$containers" ]]; then

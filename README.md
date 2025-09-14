@@ -20,6 +20,14 @@ These are docs for how to set up a new laptop/machine.
     - apt
         - direnv
 
+## Manually installed things
+
+Mostly documenting so they can be 1) readded on other devices and 2) removed later
+
+- apt repos and software
+    - signal desktop
+    - slack desktop
+
 ## TODOs
 
 Add these to ansible
@@ -40,16 +48,22 @@ Exec=nm-applet --indicator
 apt install -y podman podman-compose
 ```
 
+- pbcopy/pbpaste equivalents
+- missing sys tray / panel for audio
+- stuck mute button
+- double wifi icon?
+- figure out unicode/emoji font problem (nvim/noice, lsd)
+- wallpaper
+    - xfce
+    - awesome
+- Configure unattended upgrades
+- Set up per-dir git/ssh rules
+- Check GPG config is modern/secure
 - Swap `bash` for `fish`
 - Swap `xterm` for `alacritty`
-- install
-  - tree
-  - ripgrep
-  - fd-find
-  - fzf
-    - set up for tab completion
+- `lsd` over `ls`
+- fzf: set up for tab completion
 - NeoVim
-  - setup spell files
   - setup default tab sizes
   - `nvim-config-local`
   - `treesitter`

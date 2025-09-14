@@ -1,0 +1,55 @@
+---
+- name: Install rust packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - rustup
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
+
+- name: Check for stable toolchain
+  ansible.builtin.shell: |
+    if rustup toolchain list | egrep -q '^stable-'; then
+      exit 0
+    else
+      exit 1
+    fi
+  failed_when: false
+  changed_when: false
+  register: rust_stable_toolchain_check
+  tags:
+    - install
+
+- name: Check for stable toolchain
+  ansible.builtin.shell: |
+    if rustup toolchain list | egrep -q '^stable-'; then
+      exit 0
+    else
+      exit 100
+    fi
+  failed_when: false
+  changed_when: false
+  register: rust_stable_toolchain_check
+  tags:
+    - install
+
+- name: Install stable toolchain
+  ansible.builtin.shell: rustup install stable
+  when: rust_stable_toolchain_check.rc == 100
+  tags:
+    - install
+
+# TODO force install/link by using any cargo command
+
+- name: Install rust CLI tools
+  community.general.cargo:
+    name: '{{ item.name }}'
+    features: '{{ item.features | default([]) }}'
+  loop:
+    - name: ripgrep
+      features: [pcre2]
+    - name: fd-find
+  tags:
+    - install

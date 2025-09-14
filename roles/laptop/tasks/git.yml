@@ -7,6 +7,8 @@
       - git-lfs
     cache_valid_time: "{{ apt_cache_valid_time }}"
   become: true
+  tags:
+    - install
 
 - name: Copy git configs
   ansible.builtin.copy:
@@ -15,3 +17,5 @@
   loop:
     - .gitconfig
     - .gitignore
+  tags:
+    - config

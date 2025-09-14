@@ -1,0 +1,40 @@
+---
+- name: Install fish packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - fish
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
+
+- name: Sync fish configs
+  ansible.posix.synchronize:
+    src: home/.config/fish/
+    dest: ~/.config/fish
+    delete: true
+  tags:
+    - config
+
+- name: Ensure user in /etc/passwd
+  ansible.builtin.shell: egrep -q '^{{ username }}:' /etc/passwd
+  changed_when: false
+  tags:
+    - config
+
+- name: Check user's shell
+  ansible.builtin.shell: egrep -q '^{{ username }}:.*:/usr/bin/fish$' /etc/passwd
+  changed_when: false
+  failed_when: false
+  register: user_shell_check
+  tags:
+    - config
+
+# not using `user` module to avoid creating the user
+- name: Set user's shell
+  ansible.builtin.shell: chsh {{ username }} --shell /usr/bin/fish
+  become: true
+  when: user_shell_check.rc != 0
+  tags:
+    - config

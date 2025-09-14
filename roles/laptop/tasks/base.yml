@@ -3,7 +3,9 @@
   ansible.builtin.apt:
     update_cache: true
     cache_valid_time: "{{ apt_cache_valid_time }}"
-  become: true 
+  become: true
+  tags:
+    - install
 
 - name: Install base packages
   ansible.builtin.apt:
@@ -11,14 +13,17 @@
     pkg:
       # cli tools
       - curl
+      - fzf
       - git
       - gpg
       - jq
       - rsync
-      - rustup
+      - tree
       # gui tools
       - keepassxc-minimal
       # system tools
       - unattended-upgrades
     cache_valid_time: "{{ apt_cache_valid_time }}"
-  become: true 
+  become: true
+  tags:
+    - install

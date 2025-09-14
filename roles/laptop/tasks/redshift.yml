@@ -1,0 +1,19 @@
+---
+- name: Install redshift packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - redshift
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
+
+- name: Copy redshift configs
+  ansible.builtin.copy:
+    src: "home/.config/{{ item }}"
+    dest: "~/.config/{{ item }}"
+  loop:
+    - redshift.conf
+  tags:
+    - config
