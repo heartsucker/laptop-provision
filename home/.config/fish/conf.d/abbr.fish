@@ -8,6 +8,17 @@ function multicd
 end
 abbr --add dotdot --regex '^\.\.+$' --function multicd
 
+# copy/paste
+if command -q xclip
+    # NOTE: add `-selection clipboard` if buggy
+    abbr --add --position command cpy  -- 'xclip '
+    abbr --add --position command pste -- 'xclip -o'
+else if command -q xsel
+    # NOTE: add `--clipboard` if buggy
+    abbr --add --position command cpy  -- 'xsel --input'
+    abbr --add --position command pste -- 'xsel --output'
+end
+
 # ls
 abbr --add --position command ls -- 'ls -lhA'
 

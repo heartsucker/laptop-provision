@@ -28,6 +28,17 @@ Mostly documenting so they can be 1) readded on other devices and 2) removed lat
     - signal desktop
     - slack desktop
 
+### Firefox
+
+Extensions:
+
+- uBlock Origin
+- NoScript
+- FF MultiAccount Containers
+- HTTPS Everywhere
+- Privacy Badger
+- Snowflake (Tor)
+
 ## TODOs
 
 Add these to ansible
@@ -50,22 +61,15 @@ apt install -y podman podman-compose
 
 In "Default Applications", set the Terminal to Alacritty
 
-### Firefox
-
-Extensions:
-
-- uBlock Origin
-- NoScript
-- FF MultiAccount Containers
-- HTTPS Everywhere
-- Privacy Badger
-- Snowflake (Tor)
-
 ### Etc.
 
-- pbcopy/pbpaste equivalents
+- battery optimization
+- colors
+    - pick a less shit neovim theme
+    - sync alacritty and neovim
+    - set `LS_COLORS`
 - missing sys tray / panel for audio
-- stuck mute button
+- stuck mute button / mute button lights?
 - double wifi icon?
 - figure out unicode/emoji font problem (nvim, lsd)
 - wallpaper

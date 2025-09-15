@@ -18,11 +18,14 @@
       - gpg
       - jq
       - rsync
+      - shellcheck
       - tree
       # gui tools
       - keepassxc-minimal
       # system tools
       - unattended-upgrades
+      # libs
+      - libssl-dev
     cache_valid_time: "{{ apt_cache_valid_time }}"
   become: true
   tags:
