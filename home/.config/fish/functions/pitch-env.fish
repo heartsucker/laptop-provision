@@ -1,11 +1,12 @@
 # helper for pitch
+
 function pitch-env
     if command -q direnv
         eval (direnv hook fish)
     end
 
     if test -d ~/.asdf/shims
-        set -gx PATH ~/.asdf/shims PATH
+        set -gx PATH ~/.asdf/shims $PATH
     end
 
     if command -q asdf

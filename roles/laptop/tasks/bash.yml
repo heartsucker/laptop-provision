@@ -1,0 +1,9 @@
+---
+- name: Copy Bash configs
+  ansible.builtin.copy:
+    src: "home/{{ item }}"
+    dest: "~/{{ item }}"
+  loop:
+    - .bashrc
+  tags:
+    - config

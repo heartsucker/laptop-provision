@@ -13,7 +13,7 @@
   ansible.posix.synchronize:
     src: home/.config/fish/
     dest: ~/.config/fish
-    delete: true
+    delete: false  # because of tools like `fisher` downloading stuff
   tags:
     - config
 

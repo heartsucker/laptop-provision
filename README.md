@@ -19,6 +19,9 @@ These are docs for how to set up a new laptop/machine.
 - pitch
     - apt
         - direnv
+        - ruby
+    - ~/.local/bin
+        - circleci
 
 ## Manually installed things
 
@@ -49,21 +52,48 @@ Set `awesome` as WM
 xfconf-query -c xfce4-session -p /sessions/Failsafe/Client0_Command -t string -s "awesome" -a
 ```
 
-Add `--indicator` to `/etc/xdg/autostart/nm-applet.desktop`
+In "Default Applications", set the Terminal to Alacritty
 
-```ini
-Exec=nm-applet --indicator
-```
+Install `fisher`
 
 ```sh
-apt install -y podman podman-compose
+curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher
 ```
 
-In "Default Applications", set the Terminal to Alacritty
+Install `nvm.fish`
+
+```sh
+fisher install jorgebucaran/nvm.fish
+```
+
+Install `nvm`
+
+```sh
+fisher install jorgebucaran/nvm.fish
+```
+
+Install `terraform`
+
+```sh
+wget -O - https://apt.releases.hashicorp.com/gpg | sudo gpg --dearmor -o /usr/share/keyrings/hashicorp-archive-keyring.gpg
+echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/hashicorp-archive-keyring.gpg] https://apt.releases.hashicorp.com $(grep -oP '(?<=UBUNTU_CODENAME=).*' /etc/os-release || lsb_release -cs) main" | sudo tee /etc/apt/sources.list.d/hashicorp.list
+sudo apt update && sudo apt install terraform
+```
 
 ### Etc.
 
+- fish PS1
+- fix tab size autocmd
+- func for `jq . -C | less -R`
+- func for `history | rg $term`
+- alacritty
+    - ctrl+(+/-) for font sizes
+    - figure out busted copy/paste?
+- awesome multi monitor
+- less ugly notifications
 - battery optimization
+- bluetooth
+- xfce dark mode
 - colors
     - pick a less shit neovim theme
     - sync alacritty and neovim
@@ -86,5 +116,9 @@ In "Default Applications", set the Terminal to Alacritty
   - `nvim-config-local`
   - set up LSP
   - add greeter
+  - trick out lualine
   - add plugin `noice`
+- httpie
+- docker
+- hadolint
 - Look at `helix` to replace `neovim`

@@ -1,0 +1,10 @@
+---
+- name: Install Tex packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - texlive-full
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install

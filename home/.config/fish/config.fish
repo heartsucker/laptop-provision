@@ -1,6 +1,9 @@
 # unset greeting
 set -g fish_greeting
 
+# turn off (light gray) suggestions (seemingly part of tab completion)
+set -g fish_autosuggestion_enabled 0
+
 set extra_dirs \
     ~/.local/bin \
     ~/.cargo/bin \
