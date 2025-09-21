@@ -22,6 +22,9 @@ These are docs for how to set up a new laptop/machine.
         - ruby
     - ~/.local/bin
         - circleci
+- misc.
+    - apt
+        - gcloud
 
 ## Manually installed things
 
@@ -82,10 +85,9 @@ sudo apt update && sudo apt install terraform
 
 ### Etc.
 
+- `powertop --auto-tune` or `cpufreqd`
 - fish PS1
 - fix tab size autocmd
-- func for `jq . -C | less -R`
-- func for `history | rg $term`
 - alacritty
     - ctrl+(+/-) for font sizes
     - figure out busted copy/paste?
@@ -121,4 +123,12 @@ sudo apt update && sudo apt install terraform
 - httpie
 - docker
 - hadolint
+- `torbrowser-launcher`
+  - first add `contrib` to `sources.list`
+- dangerzone
+- onionshare
+- xournal
+- non-shit image viewer
+- calibre
 - Look at `helix` to replace `neovim`
+- `libffi-dev`

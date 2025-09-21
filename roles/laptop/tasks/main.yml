@@ -10,6 +10,7 @@
 - import_tasks: rust.yml
 - import_tasks: awesome.yml
 - import_tasks: redshift.yml
+- import_tasks: graphics.yml
 - import_tasks: tex.yml
 
 - import_tasks: update.yml

@@ -1,0 +1,11 @@
+---
+- name: Install graphics packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - gimp
+      - inkscape
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install

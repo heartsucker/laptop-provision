@@ -1,5 +1,5 @@
 function assh --wraps ssh
-    if test (count $argv) -le 1; or test -z $argv[1]
+    if test (count $argv) -lt 1; or test -z $argv[1]
         echo 'Missing host' >&2
         return 1
     end

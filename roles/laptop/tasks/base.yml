@@ -16,7 +16,9 @@
       - fzf
       - git
       - gpg
+      - htop
       - jq
+      - powertop
       - rsync
       - shellcheck
       - tree
