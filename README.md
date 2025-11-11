@@ -69,12 +69,6 @@ Install `nvm.fish`
 fisher install jorgebucaran/nvm.fish
 ```
 
-Install `nvm`
-
-```sh
-fisher install jorgebucaran/nvm.fish
-```
-
 Install `terraform`
 
 ```sh
@@ -85,15 +79,14 @@ sudo apt update && sudo apt install terraform
 
 ### Etc.
 
-- `powertop --auto-tune` or `cpufreqd`
+- battery optimization
+    - `powertop --auto-tune` or `cpufreqd`
 - fish PS1
 - fix tab size autocmd
 - alacritty
     - ctrl+(+/-) for font sizes
-    - figure out busted copy/paste?
 - awesome multi monitor
 - less ugly notifications
-- battery optimization
 - bluetooth
 - xfce dark mode
 - colors
@@ -132,3 +125,5 @@ sudo apt update && sudo apt install terraform
 - calibre
 - Look at `helix` to replace `neovim`
 - `libffi-dev`
+- `cargo install cargo-audit --locked`
+- tmux + alacritty

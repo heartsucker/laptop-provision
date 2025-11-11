@@ -126,21 +126,3 @@ alias dc='docker compose'
 alias c='cargo'
 alias v='nvim'
 alias tf='terraform'
-
-function pitch-env() {
-    if command direnv &> /dev/null; then
-        eval "$(direnv hook bash)"
-    fi
-
-    if [[ -d "$HOME/.asdf/shims" ]]; then
-        export PATH="$HOME/.asdf/shims:$PATH"
-    fi
-
-    if command asdf &> /dev/null; then
-        source <(asdf completion bash)
-
-        if asdf which assume &> /dev/null; then
-            alias assume='source $(asdf which assume)'
-        fi
-    fi
-}

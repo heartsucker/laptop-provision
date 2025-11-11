@@ -4,5 +4,5 @@ function bssh --wraps ssh
         return 1
     end
 
-    ssh -i ~/.ssh/brasshy_endomorph_digital_ocean root@$argv[1] $argv[2..]
+    ssh -i ~/.ssh/brassy_endomorph_digital_ocean root@$argv[1] $argv[2..]
 end

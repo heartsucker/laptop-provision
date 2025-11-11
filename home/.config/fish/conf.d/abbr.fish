@@ -24,7 +24,7 @@ abbr --add --position command ls -- 'ls -lhA'
 
 # git
 abbr --add --position command gs -- 'git status'
-abbr --add --position command glg -- 'git log'
+abbr --add --position command glg -- 'git lg'
 abbr --add --position command gd -- 'git diff'
 abbr --add --position command gds -- 'git diff --staged'
 abbr --add --position command gg -- 'git rev-list --all | xargs git grep -E'

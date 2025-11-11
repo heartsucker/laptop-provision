@@ -4,5 +4,5 @@ function cssh --wraps ssh
         return 1
     end
 
-    ssh -i ~/.ssh/corvint_digital_ocean root@$argv[1] $argv[2..]
+    ssh -i ~/.ssh/corvint_digital_ocean_rsa root@$argv[1] $argv[2..]
 end
