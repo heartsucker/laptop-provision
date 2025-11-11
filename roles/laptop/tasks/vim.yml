@@ -14,7 +14,7 @@
   ansible.posix.synchronize:
     src: home/.config/nvim/
     dest: ~/.config/nvim
-    delete: true
+    delete: false # TODO need to import spell files
   tags:
     - config
 

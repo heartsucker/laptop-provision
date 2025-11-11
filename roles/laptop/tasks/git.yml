@@ -17,5 +17,8 @@
   loop:
     - .gitconfig
     - .gitignore
+    - .gitconfig-ddosecrets
+    - .gitconfig-hakan
+    - .gitconfig-scrappy-capy
   tags:
     - config

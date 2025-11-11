@@ -1,0 +1,6 @@
+[core]
+    sshCommand = "ssh -i ~/.ssh/hakan"
+
+[user]
+	name = Håkan Geijer
+	email = hakan-geijer@riseup.net

@@ -3,7 +3,7 @@
     email = heartsucker@autistici.org
 
 [core]
-    editor = vim
+    editor = nvim
     excludesfile = ~/.gitignore
 
 [alias]
@@ -29,5 +29,15 @@
 	smudge = git-lfs smudge -- %f
 	process = git-lfs filter-process
 	required = true
+
 [init]
 	defaultBranch = main
+
+[includeIf "gitdir:~/code/ddosecrets/"]
+    path = "~/.gitconfig-ddosecrets"
+
+[includeIf "gitdir:~/code/hakan/"]
+    path = "~/.gitconfig-hakan"
+
+[includeIf "gitdir:~/code/scrappy-capy/"]
+    path = "~/.gitconfig-scrappy-capy"

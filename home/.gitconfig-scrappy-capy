@@ -1,0 +1,6 @@
+[core]
+    sshCommand = "ssh -i ~/.ssh/scrappy_capy_ed25519"
+
+[user]
+	name = Scrappy Capy Distro
+	email = scrappy-capy-distro@riseup.net

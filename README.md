@@ -101,7 +101,6 @@ sudo apt update && sudo apt install terraform
     - xfce
     - awesome
 - Configure unattended upgrades
-- Set up per-dir git rules
 - Set up per-dir ssh rules
 - Check GPG config is modern/secure
 - `lsd` over `ls`
