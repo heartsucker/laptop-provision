@@ -34,8 +34,45 @@
     - config
 
 - name: Apply sysctl hardening config
-  ansible.builtin.command: sysctl --load /etc/sysctl.d/99-hardening.conf
+  ansible.builtin.command:
+    argv: [/usr/lib/systemd/systemd-sysctl, /etc/sysctl.d/99-hardening.conf]
   when: hardening_sysctl_config.changed
+  become: true
+  tags:
+    - config
+
+- name: Copy core dump configs
+  ansible.builtin.copy:
+    src: "{{ item.src }}"
+    dest: "/{{ item.src }}"
+    owner: root
+    group: root
+    mode: '0644'
+  loop:
+    - src: etc/security/limits.d/90-no-core-dumps.conf
+    - src: etc/systemd/coredump.conf.d/90-disable.conf
+  loop_control:
+    label: "/{{ item.src }}"
+  become: true
+  tags:
+    - config
+
+- name: Copy kernel module block list
+  ansible.builtin.copy:
+    src: etc/modprobe.d/90-hardening.conf
+    dest: /etc/modprobe.d/90-hardening.conf
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+  register: hardening_modprobe_config
+  tags:
+    - config
+
+- name: Update initramfs with module block list
+  ansible.builtin.command:
+    argv: [update-initramfs, -u]
+  when: hardening_modprobe_config.changed
   become: true
   tags:
     - config

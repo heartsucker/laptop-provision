@@ -27,22 +27,8 @@ apt_dpkg_architectures:
 
 # merged into /etc/docker/daemon.json, keeping any other settings in it
 docker_daemon_settings:
-  # bind published container ports to localhost unless an address is given,
-  # because Docker's iptables rules bypass ufw
   ip: 127.0.0.1
 
-# Third-party apt repos. Each one is trusted only for its own repo (Signed-By),
-# and pinned so it can only provide the packages listed here: anything else it
-# publishes, including packages with the same name as Debian's, is never
-# installed. Keys are vendored in etc/apt/keyrings/<name>.asc and must have the
-# primary key fingerprint given here. When a vendor rotates its key, check the
-# new fingerprint against the vendor's website before updating both.
-#
-# pin: apt_preferences(5) `Pin:` value matching only this repo. `origin` is the
-#   repo's hostname; use the Release file's fields when the host is shared.
-# origins_pattern: unattended-upgrades pattern matching only this repo, or
-#   null to only upgrade it by hand.
-# components: optional, defaults to main.
 apt_third_party_repos:
   - name: signal-desktop
     uri: https://updates.signal.org/desktop/apt
@@ -51,6 +37,7 @@ apt_third_party_repos:
     packages: [signal-desktop]
     pin: origin "updates.signal.org"
     origins_pattern: site=updates.signal.org
+
   - name: slack-desktop
     uri: https://packagecloud.io/slacktechnologies/slack/debian
     suite: jessie  # Slack publishes every release under jessie
@@ -60,6 +47,7 @@ apt_third_party_repos:
     # Origin rather than the hostname
     pin: release o=packagecloud.io/slacktechnologies/slack
     origins_pattern: origin=packagecloud.io/slacktechnologies/slack
+
   - name: hashicorp
     uri: https://apt.releases.hashicorp.com
     suite: "{{ ansible_facts.distribution_release }}"
@@ -69,6 +57,7 @@ apt_third_party_repos:
     # new terraform versions can change state and provider behaviour, so
     # upgrade it deliberately
     origins_pattern: null
+
   - name: docker
     uri: https://download.docker.com/linux/debian
     suite: "{{ ansible_facts.distribution_release }}"
