@@ -1,0 +1,6 @@
+[core]
+    sshCommand = "ssh -i ~/.ssh/anarchist_archive_gitlab"
+
+[user]
+	name = Anarchist Archive
+	email = anarchive-archive@riseup.net
