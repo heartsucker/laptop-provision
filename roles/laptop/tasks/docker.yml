@@ -1,0 +1,64 @@
+---
+# NOTE: Docker is installed by apt-repos.yml
+
+- name: Check for dockerd
+  ansible.builtin.stat:
+    path: /usr/bin/dockerd
+  register: docker_dockerd_stat
+  tags:
+    - config
+
+- name: Check for existing Docker daemon config
+  ansible.builtin.stat:
+    path: /etc/docker/daemon.json
+  become: true
+  register: docker_daemon_config_stat
+  tags:
+    - config
+
+- name: Read existing Docker daemon config
+  ansible.builtin.slurp:
+    src: /etc/docker/daemon.json
+  register: docker_daemon_config_current
+  when: docker_daemon_config_stat.stat.exists
+  become: true
+  tags:
+    - config
+
+- name: Ensure Docker config directory exists
+  ansible.builtin.file:
+    path: /etc/docker
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  become: true
+  tags:
+    - config
+
+# merged into any settings already in the file, so they're kept
+- name: Set Docker daemon config
+  ansible.builtin.copy:
+    dest: /etc/docker/daemon.json
+    content: >-
+      {{ (docker_daemon_config_current.content | b64decode | from_json
+          if docker_daemon_config_stat.stat.exists else {})
+         | combine(docker_daemon_settings)
+         | to_nice_json(indent=2) }}
+    owner: root
+    group: root
+    mode: '0644'
+    validate: "{{ 'dockerd --validate --config-file %s' if docker_dockerd_stat.stat.exists else omit }}"
+  become: true
+  register: docker_daemon_config
+  tags:
+    - config
+
+- name: Restart Docker
+  ansible.builtin.systemd_service:
+    name: docker
+    state: restarted
+  when: docker_daemon_config.changed and docker_dockerd_stat.stat.exists
+  become: true
+  tags:
+    - config

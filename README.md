@@ -143,3 +143,4 @@ fisher install jorgebucaran/nvm.fish
 - Look at `helix` to replace `neovim`
 - `cargo install cargo-audit --locked`
 - tmux + alacritty
+- set up rootless docker

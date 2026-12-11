@@ -25,6 +25,12 @@ apt_dpkg_architectures:
   x86_64: amd64
   aarch64: arm64
 
+# merged into /etc/docker/daemon.json, keeping any other settings in it
+docker_daemon_settings:
+  # bind published container ports to localhost unless an address is given,
+  # because Docker's iptables rules bypass ufw
+  ip: 127.0.0.1
+
 # Third-party apt repos. Each one is trusted only for its own repo (Signed-By),
 # and pinned so it can only provide the packages listed here: anything else it
 # publishes, including packages with the same name as Debian's, is never
@@ -36,6 +42,7 @@ apt_dpkg_architectures:
 #   repo's hostname; use the Release file's fields when the host is shared.
 # origins_pattern: unattended-upgrades pattern matching only this repo, or
 #   null to only upgrade it by hand.
+# components: optional, defaults to main.
 apt_third_party_repos:
   - name: signal-desktop
     uri: https://updates.signal.org/desktop/apt
@@ -62,6 +69,20 @@ apt_third_party_repos:
     # new terraform versions can change state and provider behaviour, so
     # upgrade it deliberately
     origins_pattern: null
+  - name: docker
+    uri: https://download.docker.com/linux/debian
+    suite: "{{ ansible_facts.distribution_release }}"
+    components: stable
+    fingerprint: 9DC858229FC7DD38854AE2D88D81803C0EBFCD88
+    packages:
+      - docker-ce
+      - docker-ce-cli
+      - containerd.io
+      - docker-buildx-plugin
+      - docker-compose-plugin
+      - docker-ce-rootless-extras  # recommended by docker-ce
+    pin: origin "download.docker.com"
+    origins_pattern: site=download.docker.com
 
 # Files left behind by installing the repos above by hand, following each
 # vendor's instructions. Removed so they don't conflict with the managed ones.
@@ -71,6 +92,7 @@ apt_third_party_legacy_files:
   - /etc/apt/sources.list.d/signal-xenial.list
   - /etc/apt/sources.list.d/slack.list
   - /etc/apt/sources.list.d/hashicorp.list
+  - /etc/apt/sources.list.d/docker.list
   - /usr/share/keyrings/signal-desktop-keyring.gpg
   - /usr/share/keyrings/hashicorp-archive-keyring.gpg
   - /etc/apt/trusted.gpg.d/packagecloud.gpg   # added by Slack's cron job

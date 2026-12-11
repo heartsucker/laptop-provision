@@ -6,6 +6,7 @@
 - import_tasks: firewall.yml
 - import_tasks: unattended-upgrades.yml
 - import_tasks: apt-repos.yml
+- import_tasks: docker.yml
 - import_tasks: hardening.yml
 # TODO unfuck this - import_tasks: network.yml
 

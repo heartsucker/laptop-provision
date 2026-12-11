@@ -177,7 +177,7 @@
       Types: deb
       URIs: {{ item.uri }}
       Suites: {{ item.suite }}
-      Components: main
+      Components: {{ item.components | default('main') }}
       Architectures: {{ apt_dpkg_architectures[ansible_facts.architecture] }}
       Signed-By: {{ apt_keyring_dir }}/{{ item.name }}.asc
     owner: root
