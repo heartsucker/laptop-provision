@@ -1,0 +1,87 @@
+---
+- name: Install network packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - network-manager
+      - systemd-resolved
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
+
+- name: Ensure systemd-resolved config directory exists
+  ansible.builtin.file:
+    path: /etc/systemd/resolved.conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  become: true
+  tags:
+    - config
+
+- name: Copy systemd-resolved DNS-over-TLS config
+  ansible.builtin.copy:
+    src: etc/systemd/resolved.conf.d/90-dns-over-tls.conf
+    dest: /etc/systemd/resolved.conf.d/90-dns-over-tls.conf
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+  register: network_resolved_config
+  tags:
+    - config
+
+- name: Enable systemd-resolved
+  ansible.builtin.systemd_service:
+    name: systemd-resolved
+    enabled: true
+    state: started
+  become: true
+  tags:
+    - config
+
+- name: Restart systemd-resolved
+  ansible.builtin.systemd_service:
+    name: systemd-resolved
+    state: restarted
+  when: network_resolved_config.changed
+  become: true
+  tags:
+    - config
+
+# NetworkManager no longer writes /etc/resolv.conf (dns=none), so point it at
+# the systemd-resolved stub resolver
+- name: Point resolv.conf at systemd-resolved
+  ansible.builtin.file:
+    src: /run/systemd/resolve/stub-resolv.conf
+    dest: /etc/resolv.conf
+    state: link
+    force: true
+  become: true
+  tags:
+    - config
+
+- name: Copy NetworkManager privacy config
+  ansible.builtin.copy:
+    src: etc/NetworkManager/conf.d/90-privacy.conf
+    dest: /etc/NetworkManager/conf.d/90-privacy.conf
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+  register: network_nm_config
+  tags:
+    - config
+
+# reload, not restart, so the current connection stays up. MAC address
+# changes apply the next time each connection is activated
+- name: Reload NetworkManager
+  ansible.builtin.systemd_service:
+    name: NetworkManager
+    state: reloaded
+  when: network_nm_config.changed
+  become: true
+  tags:
+    - config

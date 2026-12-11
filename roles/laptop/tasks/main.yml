@@ -3,6 +3,7 @@
 - import_tasks: firewall.yml
 - import_tasks: unattended-upgrades.yml
 - import_tasks: hardening.yml
+- import_tasks: network.yml
 
 - import_tasks: wifi.yml
 - import_tasks: bash.yml
