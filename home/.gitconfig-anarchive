@@ -1,5 +1,5 @@
 [core]
-    sshCommand = "ssh -i ~/.ssh/anarchist_archive_gitlab"
+    sshCommand = "ssh -o IdentitiesOnly=yes -i ~/.ssh/anarchist_archive_gitlab"
 
 [user]
 	name = Anarchist Archive

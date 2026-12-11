@@ -1,5 +1,5 @@
 [core]
-    sshCommand = "ssh -i ~/.ssh/scrappy_capy_ed25519"
+    sshCommand = "ssh -o IdentitiesOnly=yes -i ~/.ssh/scrappy_capy_ed25519"
 
 [user]
 	name = Scrappy Capy Distro

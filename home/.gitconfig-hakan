@@ -1,5 +1,5 @@
 [core]
-    sshCommand = "ssh -i ~/.ssh/hakan"
+    sshCommand = "ssh -o IdentitiesOnly=yes -i ~/.ssh/hakan"
 
 [user]
 	name = Håkan Geijer

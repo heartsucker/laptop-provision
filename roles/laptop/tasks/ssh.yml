@@ -1,0 +1,24 @@
+---
+- name: Ensure ~/.ssh exists with safe mode
+  ansible.builtin.file:
+    path: ~/.ssh
+    state: directory
+    mode: '0700'
+  tags:
+    - config
+
+- name: Check for ssh config
+  ansible.builtin.stat:
+    path: ~/.ssh/config
+  register: ssh_config_stat
+  tags:
+    - config
+
+- name: Set ssh config mode
+  ansible.builtin.file:
+    path: ~/.ssh/config
+    state: file
+    mode: '0600'
+  when: ssh_config_stat.stat.exists
+  tags:
+    - config

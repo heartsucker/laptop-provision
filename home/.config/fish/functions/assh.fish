@@ -4,5 +4,5 @@ function assh --wraps ssh
         return 1
     end
 
-    ssh -i ~/.ssh/anarchist_archive_digital_ocean root@$argv[1] $argv[2..]
+    ssh -o IdentitiesOnly=yes -i ~/.ssh/anarchist_archive_digital_ocean root@$argv[1] $argv[2..]
 end
