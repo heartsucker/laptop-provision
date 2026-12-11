@@ -4,6 +4,8 @@
     state: present
     pkg:
       - gnupg
+      - pinentry-gnome3
+      - tor
     cache_valid_time: "{{ apt_cache_valid_time }}"
   become: true
   tags:
