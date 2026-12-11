@@ -2,7 +2,7 @@
 username: entity
 
 apt_cache_valid_time: 3600
-apt_keyring_dir: /usr/share/keyrings
+apt_keyring_dir: /etc/apt/keyrings
 
 hardening_masked_units:
   - cups-browsed.service
@@ -13,8 +13,65 @@ hardening_masked_units:
 
 # machines firmware.yml has been checked against: CPU vendor matches the
 # microcode package, and the vendor publishes firmware to LVFS. Values come
-# from /sys/class/dmi/id/{sys_vendor,product_version} and /proc/cpuinfo
+# from ansible_facts.system_vendor, product_version and processor[1]
 firmware_compatible_machines:
   - vendor: LENOVO
     model: ThinkPad T14s Gen 6
     cpu_vendor: GenuineIntel
+
+# dpkg's architecture names (used by apt) for the kernel's names in
+# ansible_facts.architecture
+apt_dpkg_architectures:
+  x86_64: amd64
+  aarch64: arm64
+
+# Third-party apt repos. Each one is trusted only for its own repo (Signed-By),
+# and pinned so it can only provide the packages listed here: anything else it
+# publishes, including packages with the same name as Debian's, is never
+# installed. Keys are vendored in etc/apt/keyrings/<name>.asc and must have the
+# primary key fingerprint given here. When a vendor rotates its key, check the
+# new fingerprint against the vendor's website before updating both.
+#
+# pin: apt_preferences(5) `Pin:` value matching only this repo. `origin` is the
+#   repo's hostname; use the Release file's fields when the host is shared.
+# origins_pattern: unattended-upgrades pattern matching only this repo, or
+#   null to only upgrade it by hand.
+apt_third_party_repos:
+  - name: signal-desktop
+    uri: https://updates.signal.org/desktop/apt
+    suite: xenial  # Signal publishes every release under xenial
+    fingerprint: DBA36B5181D0C816F630E889D980A17457F6FB06
+    packages: [signal-desktop]
+    pin: origin "updates.signal.org"
+    origins_pattern: site=updates.signal.org
+  - name: slack-desktop
+    uri: https://packagecloud.io/slacktechnologies/slack/debian
+    suite: jessie  # Slack publishes every release under jessie
+    fingerprint: DB085A08CA13B8ACB917E0F6D938EC0D038651BD
+    packages: [slack-desktop]
+    # packagecloud.io hosts many vendors' repos, so match the Release file's
+    # Origin rather than the hostname
+    pin: release o=packagecloud.io/slacktechnologies/slack
+    origins_pattern: origin=packagecloud.io/slacktechnologies/slack
+  - name: hashicorp
+    uri: https://apt.releases.hashicorp.com
+    suite: "{{ ansible_facts.distribution_release }}"
+    fingerprint: D55C0D1AC78A8D8126CB631CFC9CA96ACA026560
+    packages: [terraform]
+    pin: origin "apt.releases.hashicorp.com"
+    # new terraform versions can change state and provider behaviour, so
+    # upgrade it deliberately
+    origins_pattern: null
+
+# Files left behind by installing the repos above by hand, following each
+# vendor's instructions. Removed so they don't conflict with the managed ones.
+# Keys in /etc/apt/trusted.gpg.d are trusted for every repo, which is what the
+# managed setup avoids
+apt_third_party_legacy_files:
+  - /etc/apt/sources.list.d/signal-xenial.list
+  - /etc/apt/sources.list.d/slack.list
+  - /etc/apt/sources.list.d/hashicorp.list
+  - /usr/share/keyrings/signal-desktop-keyring.gpg
+  - /usr/share/keyrings/hashicorp-archive-keyring.gpg
+  - /etc/apt/trusted.gpg.d/packagecloud.gpg   # added by Slack's cron job
+  - /etc/apt/trusted.gpg.d/slack-desktop.gpg  # added by Slack's cron job

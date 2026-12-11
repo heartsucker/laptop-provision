@@ -3,37 +3,14 @@
 # Intel CPUs, and fwupd support depends on the vendor publishing to LVFS), so
 # refuse to run on a machine that hasn't been checked. To allow a new machine,
 # add it to `firmware_compatible_machines` in defaults/main.yml.
-- name: Read machine vendor
-  ansible.builtin.slurp:
-    src: /sys/class/dmi/id/sys_vendor
-  register: firmware_sys_vendor
-  tags:
-    - install
-    - config
-
-- name: Read machine model
-  ansible.builtin.slurp:
-    src: /sys/class/dmi/id/product_version
-  register: firmware_product_version
-  tags:
-    - install
-    - config
-
-- name: Read CPU vendor
-  ansible.builtin.command:
-    argv: [grep, --max-count=1, --only-matching, --perl-regexp, '^vendor_id\s*:\s*\K\S+', /proc/cpuinfo]
-  register: firmware_cpu_vendor
-  changed_when: false
-  tags:
-    - install
-    - config
-
+# vendor and model come from /sys/class/dmi/id. `processor` is a flat list of
+# index, CPU vendor and model name for each core
 - name: Set detected machine
   ansible.builtin.set_fact:
     firmware_machine:
-      vendor: "{{ firmware_sys_vendor.content | b64decode | trim }}"
-      model: "{{ firmware_product_version.content | b64decode | trim }}"
-      cpu_vendor: "{{ firmware_cpu_vendor.stdout | trim }}"
+      vendor: "{{ ansible_facts.system_vendor }}"
+      model: "{{ ansible_facts.product_version }}"
+      cpu_vendor: "{{ ansible_facts.processor[1] }}"
   tags:
     - install
     - config

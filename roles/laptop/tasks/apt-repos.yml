@@ -1,0 +1,258 @@
+---
+# Third-party apt repos, defined in `apt_third_party_repos` in
+# defaults/main.yml. See there for how they're locked down.
+
+# guards against a key file in this repo being swapped or rotated without the
+# fingerprint in defaults/main.yml being checked and updated too
+- name: Read fingerprints of vendored apt keys
+  ansible.builtin.shell:
+    cmd: |
+      set -o pipefail
+      # throwaway gpg home, so ~/.gnupg isn't created or touched
+      GNUPGHOME=$(mktemp -d)
+      export GNUPGHOME
+      trap 'rm -rf "$GNUPGHOME"' EXIT
+      gpg --batch --show-keys --with-colons '{{ playbook_dir }}/etc/apt/keyrings/{{ item.name }}.asc' \
+        | awk -F: '/^pub:/ { primary = 1; next } primary && /^fpr:/ { print $10; primary = 0 }'
+    executable: /bin/bash
+  loop: "{{ apt_third_party_repos }}"
+  loop_control:
+    label: "{{ item.name }}"
+  register: apt_vendored_key_fingerprints
+  changed_when: false
+  tags:
+    - install
+    - config
+
+- name: Ensure vendored apt keys have the expected fingerprints
+  ansible.builtin.assert:
+    that:
+      - item.stdout_lines == [item.item.fingerprint]
+    fail_msg: >-
+      etc/apt/keyrings/{{ item.item.name }}.asc has primary key(s)
+      {{ item.stdout_lines | join(', ') or 'none' }}, expected exactly
+      {{ item.item.fingerprint }}. If the vendor rotated its key, check the new
+      fingerprint against the vendor's website and update
+      apt_third_party_repos in roles/laptop/defaults/main.yml.
+    quiet: true
+  loop: "{{ apt_vendored_key_fingerprints.results }}"
+  loop_control:
+    label: "{{ item.item.name }}"
+  tags:
+    - install
+    - config
+
+# Slack's /etc/cron.daily/slack writes this file with both set to "true" if
+# it's missing. With "true" it puts the Slack key and the packagecloud.io key
+# (shared by every packagecloud repo) in /etc/apt/trusted.gpg.d, trusted for
+# all repos, re-adds the Slack key every day, and recreates slack.list
+- name: Stop Slack's cron job from managing apt sources and keys
+  ansible.builtin.copy:
+    dest: /etc/default/slack
+    content: |
+      # managed by laptop-provision
+      # read by /etc/cron.daily/slack: the repo is configured by Ansible instead
+      repo_add_once="false"
+      repo_reenable_on_distupgrade="false"
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+  tags:
+    - config
+
+- name: Remove apt sources and keys from manual installs
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop: "{{ apt_third_party_legacy_files }}"
+  become: true
+  register: apt_legacy_removed
+  tags:
+    - config
+
+# Anything still configuring these repos outside the managed files would make
+# apt fail (conflicting Signed-By) or bring back a globally trusted key, and
+# isn't in the list above, so stop and let a human look at it
+- name: Find other apt sources for the managed repos
+  ansible.builtin.shell:
+    cmd: >-
+      grep --recursive --files-with-matches --no-messages --extended-regexp
+      '^[^#]*({{ apt_third_party_repos | map(attribute='uri') | map('regex_replace', '^https?://', '') | map('regex_escape') | join('|') }})'
+      /etc/apt/sources.list /etc/apt/sources.list.d
+  register: apt_other_sources
+  changed_when: false
+  failed_when: apt_other_sources.rc > 1
+  tags:
+    - config
+
+- name: Ensure managed repos aren't configured elsewhere
+  ansible.builtin.assert:
+    that:
+      - unmanaged_sources | length == 0
+    fail_msg: >-
+      These apt source files also point at a managed third-party repo:
+      {{ unmanaged_sources | join(', ') }}. Remove them (or add them to
+      apt_third_party_legacy_files) so only the managed .sources files
+      configure these repos.
+    quiet: true
+  vars:
+    unmanaged_sources: >-
+      {{ apt_other_sources.stdout_lines
+         | reject('in', apt_third_party_repos | map(attribute='name')
+                        | map('regex_replace', '^', '/etc/apt/sources.list.d/')
+                        | map('regex_replace', '$', '.sources')
+                        | list)
+         | list }}
+  tags:
+    - config
+
+- name: Find globally trusted apt keys
+  ansible.builtin.shell:
+    cmd: |
+      shopt -s nullglob
+      GNUPGHOME=$(mktemp -d)
+      export GNUPGHOME
+      trap 'rm -rf "$GNUPGHOME"' EXIT
+      for keyring in /etc/apt/trusted.gpg /etc/apt/trusted.gpg.d/*; do
+        gpg --batch --show-keys --with-colons "$keyring" 2>/dev/null \
+          | awk -F: -v keyring="$keyring" '/^pub:/ { primary = 1; next } primary && /^fpr:/ { print keyring, $10; primary = 0 }'
+      done
+    executable: /bin/bash
+  # keyrings may be readable only by root, and gpg errors are hidden above
+  become: true
+  register: apt_global_keys
+  changed_when: false
+  tags:
+    - config
+
+- name: Ensure managed repo keys aren't trusted globally
+  ansible.builtin.assert:
+    that:
+      - global_repo_keys | length == 0
+    fail_msg: >-
+      These keyrings trust a managed repo's key for every apt repo:
+      {{ global_repo_keys | join('; ') }}. Remove them (or add them to
+      apt_third_party_legacy_files): the managed repos use Signed-By instead.
+    quiet: true
+  vars:
+    global_repo_keys: >-
+      {{ apt_global_keys.stdout_lines
+         | select('search', apt_third_party_repos | map(attribute='fingerprint') | join('|'))
+         | list }}
+  tags:
+    - config
+
+- name: Ensure apt keyring directory exists
+  ansible.builtin.file:
+    path: "{{ apt_keyring_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  become: true
+  tags:
+    - config
+
+- name: Copy third-party apt keys
+  ansible.builtin.copy:
+    src: "etc/apt/keyrings/{{ item.name }}.asc"
+    dest: "{{ apt_keyring_dir }}/{{ item.name }}.asc"
+    owner: root
+    group: root
+    mode: '0644'
+  loop: "{{ apt_third_party_repos }}"
+  loop_control:
+    label: "{{ item.name }}"
+  become: true
+  register: apt_third_party_keys
+  tags:
+    - config
+
+- name: Add third-party apt sources
+  ansible.builtin.copy:
+    dest: "/etc/apt/sources.list.d/{{ item.name }}.sources"
+    content: |
+      # managed by laptop-provision
+      Types: deb
+      URIs: {{ item.uri }}
+      Suites: {{ item.suite }}
+      Components: main
+      Architectures: {{ apt_dpkg_architectures[ansible_facts.architecture] }}
+      Signed-By: {{ apt_keyring_dir }}/{{ item.name }}.asc
+    owner: root
+    group: root
+    mode: '0644'
+  loop: "{{ apt_third_party_repos }}"
+  loop_control:
+    label: "{{ item.name }}"
+  become: true
+  register: apt_third_party_sources
+  tags:
+    - config
+
+# A specific-package pin takes precedence over the `Package: *` one, so only
+# the listed packages can be installed from the repo. -1 means never install.
+- name: Pin third-party apt repos to their own packages
+  ansible.builtin.copy:
+    dest: "/etc/apt/preferences.d/{{ item.name }}.pref"
+    content: |
+      # managed by laptop-provision
+      # only allow these packages from {{ item.uri }}
+      Package: {{ item.packages | join(' ') }}
+      Pin: {{ item.pin }}
+      Pin-Priority: 500
+
+      Package: *
+      Pin: {{ item.pin }}
+      Pin-Priority: -1
+    owner: root
+    group: root
+    mode: '0644'
+  loop: "{{ apt_third_party_repos }}"
+  loop_control:
+    label: "{{ item.name }}"
+  become: true
+  tags:
+    - config
+
+- name: Let unattended-upgrades upgrade third-party packages
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/53unattended-upgrades-third-party
+    content: |
+      // managed by laptop-provision
+      // added to the origins in 50unattended-upgrades and
+      // 52unattended-upgrades-local. The pins in /etc/apt/preferences.d
+      // still limit each repo to its own packages
+      Unattended-Upgrade::Origins-Pattern {
+      {% for repo in apt_third_party_repos | selectattr('origins_pattern') %}
+              "{{ repo.origins_pattern }}";
+      {% endfor %}
+      };
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+  tags:
+    - config
+
+- name: Update apt cache for third-party repos
+  ansible.builtin.apt:
+    update_cache: true
+  when: >-
+    apt_legacy_removed.changed
+    or apt_third_party_keys.changed
+    or apt_third_party_sources.changed
+  become: true
+  tags:
+    - install
+    - config
+
+- name: Install third-party packages
+  ansible.builtin.apt:
+    state: present
+    pkg: "{{ apt_third_party_repos | map(attribute='packages') | flatten }}"
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
