@@ -76,5 +76,6 @@
     - name: ripgrep
       features: [pcre2]
     - name: fd-find
+    - name: difftastic
   tags:
     - install

@@ -79,6 +79,8 @@ sudo apt update && sudo apt install terraform
 
 ### Etc.
 
+- flatpak
+- deltachat via flatpak
 - battery optimization
     - `powertop --auto-tune` or `cpufreqd`
 - fish PS1
@@ -126,3 +128,6 @@ sudo apt update && sudo apt install terraform
 - `libffi-dev`
 - `cargo install cargo-audit --locked`
 - tmux + alacritty
+- cheese
+- gnucash
+- kaddressbook

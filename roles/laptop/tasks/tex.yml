@@ -4,6 +4,8 @@
     state: present
     pkg:
       - texlive-full
+      - texlive-xetex
+      - texlive-luatex
     cache_valid_time: "{{ apt_cache_valid_time }}"
   become: true
   tags:

@@ -28,6 +28,7 @@
       - unattended-upgrades
       # libs
       - libssl-dev
+      - libpython3-dev
     cache_valid_time: "{{ apt_cache_valid_time }}"
   become: true
   tags:

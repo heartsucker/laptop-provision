@@ -19,7 +19,7 @@
   tags:
     - install
 
-- name: Temporarily remove wifi firmware
+- name: Temporarily readd wifi firmware
   community.general.modprobe:
     name: iwlwifi
     state: present
