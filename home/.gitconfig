@@ -6,6 +6,7 @@
 [core]
     editor = nvim
     excludesfile = ~/.gitignore
+    fsmonitor = false
 
 [alias]
     lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) %C(bold cyan)(%ar)%C(reset) %C(bold yellow)%d%C(reset) %s %C(dim white)- %an%Creset' --all
@@ -32,6 +33,7 @@
 
 [transfer]
     fsckObjects = true
+    credentialsInUrl = die
 
 [fetch]
     fsckObjects = true
@@ -40,6 +42,10 @@
     fsckObjects = true
 
 [protocol "git"]
+    allow = never
+
+# ext:: URLs run an arbitrary command to connect
+[protocol "ext"]
     allow = never
 
 [filter "lfs"]
