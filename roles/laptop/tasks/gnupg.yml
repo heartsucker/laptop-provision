@@ -1,0 +1,49 @@
+---
+- name: Install GnuPG packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - gnupg
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
+
+- name: Ensure ~/.gnupg exists with safe mode
+  ansible.builtin.file:
+    path: ~/.gnupg
+    state: directory
+    mode: '0700'
+  tags:
+    - config
+
+- name: Copy GnuPG configs
+  ansible.builtin.copy:
+    src: "home/.gnupg/{{ item }}"
+    dest: "~/.gnupg/{{ item }}"
+    mode: '0600'
+  loop:
+    - gpg.conf
+    - gpg-agent.conf
+    - dirmngr.conf
+  register: gnupg_configs
+  tags:
+    - config
+
+- name: Reload GnuPG daemons
+  ansible.builtin.command:
+    argv: [gpgconf, --reload, "{{ item.daemon }}"]
+  loop:
+    - file: gpg-agent.conf
+      daemon: gpg-agent
+    - file: dirmngr.conf
+      daemon: dirmngr
+  loop_control:
+    label: "{{ item.daemon }}"
+  when: >-
+    gnupg_configs.results
+    | selectattr('item', 'equalto', item.file)
+    | selectattr('changed')
+    | list | length > 0
+  tags:
+    - config

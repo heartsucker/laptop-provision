@@ -21,10 +21,10 @@
   tags:
     - config
 
-- name: Copy systemd-resolved DNS-over-TLS config
+- name: Copy systemd-resolved local discovery config
   ansible.builtin.copy:
-    src: etc/systemd/resolved.conf.d/90-dns-over-tls.conf
-    dest: /etc/systemd/resolved.conf.d/90-dns-over-tls.conf
+    src: etc/systemd/resolved.conf.d/90-no-local-discovery.conf
+    dest: /etc/systemd/resolved.conf.d/90-no-local-discovery.conf
     owner: root
     group: root
     mode: '0644'
@@ -51,8 +51,6 @@
   tags:
     - config
 
-# NetworkManager no longer writes /etc/resolv.conf (dns=none), so point it at
-# the systemd-resolved stub resolver
 - name: Point resolv.conf at systemd-resolved
   ansible.builtin.file:
     src: /run/systemd/resolve/stub-resolv.conf

@@ -144,3 +144,6 @@ fisher install jorgebucaran/nvm.fish
 - `cargo install cargo-audit --locked`
 - tmux + alacritty
 - set up rootless docker
+- DNS
+    - over TLS?
+    - secure / malware blocking?

@@ -9,13 +9,14 @@
 - import_tasks: docker.yml
 - import_tasks: hardening.yml
 - import_tasks: apparmor.yml
-# TODO unfuck this - import_tasks: network.yml
+- import_tasks: network.yml
 
 - import_tasks: bash.yml
 - import_tasks: fish.yml
 - import_tasks: term.yml
 - import_tasks: git.yml
 - import_tasks: ssh.yml
+- import_tasks: gnupg.yml
 - import_tasks: vim.yml
 - import_tasks: rust.yml
 - import_tasks: awesome.yml
