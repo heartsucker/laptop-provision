@@ -3,3 +3,10 @@ username: entity
 
 apt_cache_valid_time: 3600
 apt_keyring_dir: /usr/share/keyrings
+
+hardening_masked_units:
+  - cups-browsed.service
+  - avahi-daemon.socket
+  - avahi-daemon.service
+  - ssh.socket
+  - ssh.service

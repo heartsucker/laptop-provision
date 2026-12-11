@@ -1,0 +1,22 @@
+---
+- name: List installed units to mask
+  ansible.builtin.command:
+    argv: [systemctl, list-unit-files, --no-legend, --plain, "{{ item }}"]
+  loop: "{{ hardening_masked_units }}"
+  register: hardening_unit_files
+  changed_when: false
+  failed_when: false
+  tags:
+    - config
+
+- name: Stop and mask unused listening services
+  ansible.builtin.systemd_service:
+    name: "{{ item.item }}"
+    state: "{{ 'stopped' if item.stdout | trim | length > 0 else omit }}"
+    masked: true
+  loop: "{{ hardening_unit_files.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+  become: true
+  tags:
+    - config
