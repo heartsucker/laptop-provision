@@ -1,0 +1,76 @@
+---
+# AppArmor confines programs to the files, network access and capabilities
+# their profile allows, so a compromised program can't reach the rest of the
+# system. Debian enables it in the kernel by default.
+
+- name: Install AppArmor packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - apparmor
+      # aa-enforce, aa-complain, aa-logprof etc.
+      - apparmor-utils
+      # more profiles: ping, traceroute, dnsmasq, syslog daemons, samba, ...
+      - apparmor-profiles
+      # profiles maintained by Debian: pidgin, totem, irssi, apt-cacher-ng
+      - apparmor-profiles-extra
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
+
+- name: Check AppArmor is enabled in the kernel
+  ansible.builtin.slurp:
+    src: /sys/module/apparmor/parameters/enabled
+  register: apparmor_kernel_enabled
+  tags:
+    - config
+
+- name: Ensure AppArmor is enabled in the kernel
+  ansible.builtin.assert:
+    that:
+      - apparmor_kernel_enabled.content | b64decode | trim == 'Y'
+    fail_msg: >-
+      AppArmor is disabled in the kernel. Check the kernel command line
+      (/proc/cmdline) for apparmor=0 or a security= option that leaves it out.
+    quiet: true
+  tags:
+    - config
+
+- name: Enable AppArmor service
+  ansible.builtin.systemd_service:
+    name: apparmor
+    enabled: true
+    state: started
+  become: true
+  tags:
+    - config
+
+# Only profiles in complain mode are switched. Profiles marked `unconfined`
+# (firefox, signal-desktop, slack, ...) only exist to allow those programs user
+# namespaces for their sandboxes, and must stay as they are
+- name: Find AppArmor profiles in complain mode
+  ansible.builtin.find:
+    paths: /etc/apparmor.d
+    file_type: file
+    recurse: false
+    # matched against each line
+    contains: '^[^#]*flags=\([^)]*\bcomplain\b'
+  become: true
+  register: apparmor_complain_profiles_found
+  tags:
+    - config
+
+- name: Set AppArmor profiles to enforce mode
+  ansible.builtin.command:
+    argv: [aa-enforce, "{{ item }}"]
+  loop: >-
+    {{ apparmor_complain_profiles_found.files
+       | map(attribute='path')
+       | reject('in', apparmor_complain_profiles
+                      | map('regex_replace', '^', '/etc/apparmor.d/')
+                      | list)
+       | sort }}
+  become: true
+  tags:
+    - config

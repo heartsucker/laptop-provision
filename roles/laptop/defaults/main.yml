@@ -29,6 +29,19 @@ apt_dpkg_architectures:
 docker_daemon_settings:
   ip: 127.0.0.1
 
+# AppArmor profiles (file names in /etc/apparmor.d) left in complain mode.
+# Every other complain-mode profile is set to enforce. These are incomplete
+# upstream, and enforcing them can lock you out
+apparmor_complain_profiles:
+  # the X server awesome runs on: can kill the graphical session
+  - Xorg
+  # PAM's password checker for non-root programs like the screen locker:
+  # can make the screen impossible to unlock
+  - unix-chkpwd
+  # decides which programs may use user namespaces, which browser and app
+  # sandboxes need
+  - unprivileged_userns
+
 apt_third_party_repos:
   - name: signal-desktop
     uri: https://updates.signal.org/desktop/apt
