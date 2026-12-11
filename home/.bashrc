@@ -108,7 +108,7 @@ declare -ar path_dirs=(
     /usr/local/go/bin
     ~/go/bin
 )
-for path in "${path_dirs[@]}"; do
+for path_dir in "${path_dirs[@]}"; do
     if [ -d "$path_dir" ]; then
       export PATH="$path_dir:$PATH"
     fi
