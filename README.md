@@ -45,6 +45,26 @@ Extensions:
 - Privacy Badger
 - Snowflake (Tor)
 
+### Thunderbird / Firefox
+
+1. Open Thunderbird and go to Settings (`<hamburger>` > Settings).
+2. Search for Config Editor and open it.
+3. Set `toolkit.legacyUserProfileCustomizations.stylesheets` to true.
+4. Go to Help > Troubleshooting Information, find Profile Folder, and click Open Folder.
+5. Inside the profile folder, create a folder named chrome (if it doesn't already exist).
+6. Inside chrome, create or edit a file named `userChrome.css` and add
+
+```css
+// .titlebar-close
+// .titlebar-min
+// .titlebar-max
+.titlebar-buttonbox-container {
+  display: none !important;
+}
+```
+
+Restart Thunderbird
+
 ## TODOs
 
 Add these to ansible
@@ -79,14 +99,13 @@ sudo apt update && sudo apt install terraform
 
 ### Etc.
 
+- signal apt repo
 - flatpak
 - deltachat via flatpak
 - battery optimization
     - `powertop --auto-tune` or `cpufreqd`
 - fish PS1
 - fix tab size autocmd
-- alacritty
-    - ctrl+(+/-) for font sizes
 - awesome multi monitor
 - less ugly notifications
 - bluetooth
@@ -96,14 +115,13 @@ sudo apt update && sudo apt install terraform
     - sync alacritty and neovim
     - set `LS_COLORS`
 - missing sys tray / panel for audio
-- stuck mute button / mute button lights?
+- missing sys tray / panel for wifi (sometimes)
 - double wifi icon?
 - figure out unicode/emoji font problem (nvim, lsd)
 - wallpaper
     - xfce
     - awesome
 - Configure unattended upgrades
-- Set up per-dir ssh rules
 - Check GPG config is modern/secure
 - `lsd` over `ls`
 - NeoVim
@@ -123,11 +141,6 @@ sudo apt update && sudo apt install terraform
 - onionshare
 - xournal
 - non-shit image viewer
-- calibre
 - Look at `helix` to replace `neovim`
-- `libffi-dev`
 - `cargo install cargo-audit --locked`
 - tmux + alacritty
-- cheese
-- gnucash
-- kaddressbook

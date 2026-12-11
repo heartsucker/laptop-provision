@@ -4,6 +4,9 @@
     state: present
     pkg:
       - calibre
+      - cheese
+      - gnucash
+      - kaddressbook
     cache_valid_time: "{{ apt_cache_valid_time }}"
   become: true
   tags:
