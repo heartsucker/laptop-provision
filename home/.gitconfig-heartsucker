@@ -1,0 +1,6 @@
+[core]
+    sshCommand = "ssh -o IdentitiesOnly=yes -i ~/.ssh/keys/github.com/git/id_rsa"
+
+[user]
+    name = heartsucker
+    email = heartsucker@autistici.org

@@ -1,6 +1,7 @@
 [user]
-    name = heartsucker
-    email = heartsucker@autistici.org
+    # no global identity: each directory gets one via includeIf below, and
+    # commits anywhere else fail instead of using the wrong identity
+    useConfigOnly = true
 
 [core]
     editor = nvim
@@ -8,8 +9,13 @@
 
 [alias]
     lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) %C(bold cyan)(%ar)%C(reset) %C(bold yellow)%d%C(reset) %s %C(dim white)- %an%Creset' --all
-	commitutc = !git commit --date=\"$(date --utc +%Y-%m-%dT%H:%M:%S%z)\"
-    yeet = !git commitutc -a --amend --no-edit && git push -f
+    commitutc = !TZ=UTC git commit
+    yeet = !git commitutc -a --amend --no-edit && git push --force-with-lease --force-if-includes
+    dlog = -c diff.external=difft log -p --ext-diff
+    dshow = -c diff.external=difft show --ext-diff
+
+[diff]
+    external = difft
 
 [pull]
     rebase = true
@@ -24,8 +30,17 @@
 [commit]
     gpgSign = false
 
-[diff]
-    external = difft
+[transfer]
+    fsckObjects = true
+
+[fetch]
+    fsckObjects = true
+
+[receive]
+    fsckObjects = true
+
+[protocol "git"]
+    allow = never
 
 [filter "lfs"]
 	clean = git-lfs clean -- %f
@@ -36,11 +51,14 @@
 [init]
 	defaultBranch = main
 
-[includeIf "gitdir:~/code/ddosecrets/"]
-    path = "~/.gitconfig-ddosecrets"
+[includeIf "gitdir:~/code/anarchive/"]
+    path = "~/.gitconfig-anarchive"
 
 [includeIf "gitdir:~/code/hakan/"]
     path = "~/.gitconfig-hakan"
+
+[includeIf "gitdir:~/code/heartsucker/"]
+    path = "~/.gitconfig-heartsucker"
 
 [includeIf "gitdir:~/code/scrappy-capy/"]
     path = "~/.gitconfig-scrappy-capy"

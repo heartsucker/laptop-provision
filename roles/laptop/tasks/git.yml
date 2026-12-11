@@ -17,6 +17,7 @@
   loop:
     - .gitconfig
     - .gitignore
+    - .gitconfig-heartsucker
     - .gitconfig-anarchive
     - .gitconfig-hakan
     - .gitconfig-scrappy-capy
