@@ -20,3 +20,22 @@
   become: true
   tags:
     - config
+
+- name: Copy sysctl hardening config
+  ansible.builtin.copy:
+    src: etc/sysctl.d/99-hardening.conf
+    dest: /etc/sysctl.d/99-hardening.conf
+    owner: root
+    group: root
+    mode: '0644'
+  become: true
+  register: hardening_sysctl_config
+  tags:
+    - config
+
+- name: Apply sysctl hardening config
+  ansible.builtin.command: sysctl --load /etc/sysctl.d/99-hardening.conf
+  when: hardening_sysctl_config.changed
+  become: true
+  tags:
+    - config
