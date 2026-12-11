@@ -14,19 +14,6 @@
     if rustup toolchain list | egrep -q '^stable-'; then
       exit 0
     else
-      exit 1
-    fi
-  failed_when: false
-  changed_when: false
-  register: rust_stable_toolchain_check
-  tags:
-    - install
-
-- name: Check for stable toolchain
-  ansible.builtin.shell: |
-    if rustup toolchain list | egrep -q '^stable-'; then
-      exit 0
-    else
       exit 100
     fi
   failed_when: false
