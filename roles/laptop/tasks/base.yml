@@ -24,8 +24,6 @@
       - tree
       # gui tools
       - keepassxc-minimal
-      # system tools
-      - unattended-upgrades
       # libs
       - libssl-dev
       - libpython3-dev

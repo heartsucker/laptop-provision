@@ -1,0 +1,19 @@
+// managed by laptop-provision
+// overrides for the distro's 50unattended-upgrades, which is left untouched
+
+// added to the distro's list (Debian stable + security) as point-release fixes
+Unattended-Upgrade::Origins-Pattern {
+        "origin=Debian,codename=${distro_codename}-updates";
+};
+
+// upgrade in small steps so a shutdown or suspend interrupts less
+Unattended-Upgrade::MinimalSteps "true";
+
+// clean up old kernels and dependencies that upgrades made unused
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Remove-New-Unused-Dependencies "true";
+
+// never reboot on its own: it's a laptop
+Unattended-Upgrade::Automatic-Reboot "false";
+
+Unattended-Upgrade::SyslogEnable "true";
