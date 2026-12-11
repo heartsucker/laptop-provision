@@ -59,10 +59,12 @@
     name: '{{ item.name }}'
     features: '{{ item.features | default([]) }}'
     state: latest
+    locked: true
   loop:
     - name: ripgrep
       features: [pcre2]
     - name: fd-find
     - name: difftastic
+    - name: cargo-audit
   tags:
     - install
