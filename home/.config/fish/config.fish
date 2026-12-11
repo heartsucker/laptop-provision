@@ -15,3 +15,6 @@ for dir in $extra_dirs
         fish_add_path -g $dir
     end
 end
+
+# let pinentry prompt in the current terminal
+set -gx GPG_TTY (tty)
