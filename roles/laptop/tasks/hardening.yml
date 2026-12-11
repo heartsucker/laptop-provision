@@ -41,18 +41,30 @@
   tags:
     - config
 
+- name: Ensure coredump config directories exist
+  ansible.builtin.file:
+    path: '{{ item }}'
+    state: directory
+    mode: '0700'
+  become: true
+  loop:
+    - /etc/security/limits.d/
+    - /etc/systemd/coredump.conf.d/
+  tags:
+    - config
+
 - name: Copy core dump configs
   ansible.builtin.copy:
-    src: "{{ item.src }}"
-    dest: "/{{ item.src }}"
+    src: "{{ item }}"
+    dest: "/{{ item }}"
     owner: root
     group: root
     mode: '0644'
   loop:
-    - src: etc/security/limits.d/90-no-core-dumps.conf
-    - src: etc/systemd/coredump.conf.d/90-disable.conf
+    - etc/security/limits.d/90-no-core-dumps.conf
+    - etc/systemd/coredump.conf.d/90-disable.conf
   loop_control:
-    label: "/{{ item.src }}"
+    label: "/{{ item }}"
   become: true
   tags:
     - config
