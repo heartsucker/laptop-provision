@@ -7,18 +7,10 @@
   tags:
     - config
 
-- name: Check for ssh config
-  ansible.builtin.stat:
-    path: ~/.ssh/config
-  register: ssh_config_stat
-  tags:
-    - config
-
-- name: Set ssh config mode
-  ansible.builtin.file:
-    path: ~/.ssh/config
-    state: file
+- name: Copy ssh config
+  ansible.builtin.copy:
+    src: home/.ssh/config
+    dest: ~/.ssh/config
     mode: '0600'
-  when: ssh_config_stat.stat.exists
   tags:
     - config
