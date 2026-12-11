@@ -1,0 +1,42 @@
+---
+- name: Install firewall packages
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      - ufw
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
+
+- name: Deny incoming traffic by default
+  community.general.ufw:
+    default: deny
+    direction: incoming
+  become: true
+  tags:
+    - config
+
+- name: Allow outgoing traffic by default
+  community.general.ufw:
+    default: allow
+    direction: outgoing
+  become: true
+  tags:
+    - config
+
+- name: Deny routed traffic by default
+  community.general.ufw:
+    default: deny
+    direction: routed
+  become: true
+  tags:
+    - config
+
+- name: Enable firewall
+  community.general.ufw:
+    state: enabled
+    logging: 'low'
+  become: true
+  tags:
+    - config
