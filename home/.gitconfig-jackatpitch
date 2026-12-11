@@ -1,0 +1,6 @@
+[core]
+    sshCommand = "ssh -o IdentitiesOnly=yes -i ~/.ssh/id_rsa"
+
+[user]
+    name = Jack
+    email = jack@pitch.io

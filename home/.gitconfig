@@ -60,5 +60,8 @@
 [includeIf "gitdir:~/code/heartsucker/"]
     path = "~/.gitconfig-heartsucker"
 
+[includeIf "gitdir:~/code/pitch/"]
+    path = "~/.gitconfig-jackatpitch"
+
 [includeIf "gitdir:~/code/scrappy-capy/"]
     path = "~/.gitconfig-scrappy-capy"
