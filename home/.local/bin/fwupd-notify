@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Show a desktop notification when fwupd knows of firmware updates that
+# haven't been installed. Run by fwupd-notify.timer (systemd user unit).
+set -euo pipefail
+
+# --no-metadata-check: the system's fwupd-refresh.timer keeps metadata fresh.
+# get-updates exits non-zero when there's nothing to update
+out=$(fwupdmgr get-updates --json --no-metadata-check 2>/dev/null) || exit 0
+
+names=$(jq -r '.Devices[]? | select((.Releases // []) | length > 0) | .Name' <<<"$out")
+if [ -z "$names" ]; then
+    exit 0
+fi
+
+notify-send --urgency=normal --app-name=fwupd \
+    'Firmware updates available' \
+    "${names}"$'\n\nRun: fwupdmgr update (on AC power)'

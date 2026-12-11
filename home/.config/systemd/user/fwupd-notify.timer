@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for pending firmware updates daily and after login
+
+[Timer]
+OnStartupSec=5min
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target

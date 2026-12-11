@@ -10,3 +10,11 @@ hardening_masked_units:
   - avahi-daemon.service
   - ssh.socket
   - ssh.service
+
+# machines firmware.yml has been checked against: CPU vendor matches the
+# microcode package, and the vendor publishes firmware to LVFS. Values come
+# from /sys/class/dmi/id/{sys_vendor,product_version} and /proc/cpuinfo
+firmware_compatible_machines:
+  - vendor: LENOVO
+    model: ThinkPad T14s Gen 6
+    cpu_vendor: GenuineIntel

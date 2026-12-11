@@ -1,0 +1,123 @@
+---
+# The packages here are hardware-specific (intel-microcode only applies to
+# Intel CPUs, and fwupd support depends on the vendor publishing to LVFS), so
+# refuse to run on a machine that hasn't been checked. To allow a new machine,
+# add it to `firmware_compatible_machines` in defaults/main.yml.
+- name: Read machine vendor
+  ansible.builtin.slurp:
+    src: /sys/class/dmi/id/sys_vendor
+  register: firmware_sys_vendor
+  tags:
+    - install
+    - config
+
+- name: Read machine model
+  ansible.builtin.slurp:
+    src: /sys/class/dmi/id/product_version
+  register: firmware_product_version
+  tags:
+    - install
+    - config
+
+- name: Read CPU vendor
+  ansible.builtin.command:
+    argv: [grep, --max-count=1, --only-matching, --perl-regexp, '^vendor_id\s*:\s*\K\S+', /proc/cpuinfo]
+  register: firmware_cpu_vendor
+  changed_when: false
+  tags:
+    - install
+    - config
+
+- name: Set detected machine
+  ansible.builtin.set_fact:
+    firmware_machine:
+      vendor: "{{ firmware_sys_vendor.content | b64decode | trim }}"
+      model: "{{ firmware_product_version.content | b64decode | trim }}"
+      cpu_vendor: "{{ firmware_cpu_vendor.stdout | trim }}"
+  tags:
+    - install
+    - config
+
+- name: Ensure machine is known to be compatible
+  ansible.builtin.assert:
+    that:
+      - firmware_machine in firmware_compatible_machines
+    fail_msg: >-
+      This machine ({{ firmware_machine.vendor }} {{ firmware_machine.model }},
+      CPU vendor {{ firmware_machine.cpu_vendor }}) is not in
+      firmware_compatible_machines. Check that the microcode package matches
+      the CPU and that the vendor ships firmware through LVFS
+      (https://fwupd.org/lvfs/devices/), then add it to
+      roles/laptop/defaults/main.yml.
+    success_msg: "{{ firmware_machine.vendor }} {{ firmware_machine.model }} is a known machine"
+  tags:
+    - install
+    - config
+
+- name: Install microcode and firmware updater
+  ansible.builtin.apt:
+    state: present
+    pkg:
+      # requires non-free-firmware deb repo
+      - intel-microcode
+      - fwupd
+      # for fwupd-notify
+      - jq
+      - libnotify-bin
+    cache_valid_time: "{{ apt_cache_valid_time }}"
+  become: true
+  tags:
+    - install
+
+# only refreshes the list of available updates. Installing firmware is still
+# done by hand with `fwupdmgr update`, on AC power
+- name: Enable firmware metadata refresh
+  ansible.builtin.systemd_service:
+    name: fwupd-refresh.timer
+    enabled: true
+    state: started
+  become: true
+  tags:
+    - config
+
+- name: Ensure firmware notifier directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0755'
+  loop:
+    - ~/.local/bin
+    - ~/.config/systemd/user
+  tags:
+    - config
+
+- name: Copy firmware notifier script
+  ansible.builtin.copy:
+    src: home/.local/bin/fwupd-notify
+    dest: ~/.local/bin/fwupd-notify
+    mode: '0755'
+  tags:
+    - config
+
+- name: Copy firmware notifier units
+  ansible.builtin.copy:
+    src: "home/.config/systemd/user/{{ item }}"
+    dest: "~/.config/systemd/user/{{ item }}"
+    mode: '0644'
+  loop:
+    - fwupd-notify.service
+    - fwupd-notify.timer
+  register: firmware_notify_units
+  tags:
+    - config
+
+# desktop notification when fwupd has updates that haven't been installed
+- name: Enable firmware notifier timer
+  ansible.builtin.systemd_service:
+    name: fwupd-notify.timer
+    scope: user
+    enabled: true
+    state: started
+    daemon_reload: "{{ firmware_notify_units.changed }}"
+  tags:
+    - config
