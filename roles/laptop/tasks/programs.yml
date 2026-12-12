@@ -6,6 +6,7 @@
       - calibre
       - cheese
       - gnucash
+      - hugo
       - kaddressbook
     cache_valid_time: "{{ apt_cache_valid_time }}"
   become: true
